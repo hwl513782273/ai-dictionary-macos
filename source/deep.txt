@@ -1,0 +1,140 @@
+deep learning|深度学习|深度学习|用多层神经网络从数据中逐层学出表示，使模型能直接从像素、语音等输入中提取有用信息。|DL|
+neural network|神经网络|深度学习|由许多计算单元连接而成的模型，通过调整连接权重来学习输入到输出的映射。|人工神经网络;neural networks;artificial neural network;artificial neural networks;ANN|deep neural network → 深度神经网络
+deep neural network|深度神经网络|深度学习|包含多个隐藏层的神经网络。前一层提取的特征会成为后一层的输入。|DNN;DNNs;deep neural networks|
+neuron|神经元|深度学习|网络中的基本计算单元，通常先对输入加权求和、加上偏置，再通过激活函数得到输出。|neurons;artificial neuron|
+perceptron|感知机|深度学习|对输入做加权求和，再按阈值给出二分类结果的模型。|perceptrons|单个感知机无法把异或问题的两类样本分开。
+multilayer perceptron|多层感知机|深度学习|把多层全连接变换和非线性激活串起来的前馈网络。|MLP;MLPs;multi-layer perceptron;multilayer perceptrons|
+feedforward network|前馈网络|深度学习|信息从输入沿无环连接流向输出，不会通过循环连接回到此前的计算单元。|前馈神经网络;feed-forward network;feedforward neural network;feed-forward neural network;FFN;feedforward networks|
+hidden layer|隐藏层|深度学习|位于输入和最终输出之间的计算层，负责将输入变换成后续层可用的表示。|hidden layers|
+fully connected layer|全连接层|深度学习|每个输出单元都连接到上一层的全部输入单元，常用矩阵乘法加偏置实现。|fully-connected layer;dense layer;fully connected layers;dense layers;linear layer;FC layer;linear layers|
+weight|权重|深度学习|控制某个输入对输出影响大小和方向的参数。论文中的复数形式也常泛指模型学到的整套参数。|weights|pretrained weights → 预训练权重
+activation|激活值；激活|深度学习|指神经元或某层对输入产生的响应，通常指经过激活函数后的数值。也可指施加激活函数的操作。|activations|activation map → 激活图
+activation function|激活函数|深度学习|把神经元的输入变换为输出的函数。常用的非线性激活使多层网络能表达复杂映射。|activation functions;nonlinear activation;non-linear activation|常见选择有 ReLU、GELU 和 sigmoid。
+rectified linear unit|修正线性单元、线性整流单元|深度学习|正数原样通过，负数变成零，函数为 max(0, x)。|ReLU;ReLUs;rectified linear units|负半轴上的梯度为零。
+leaky ReLU|带泄漏的修正线性单元|深度学习|正数原样通过，负数乘一个很小的正系数，让负半轴也有梯度。|LeakyReLU;leaky rectified linear unit|
+Gaussian error linear unit|高斯误差线性单元|深度学习|将输入 x 乘以标准正态分布在 x 处的累积概率，平滑地抑制负输入。|GELU;Gaussian error linear units|
+sigmoid|S 形函数|深度学习|神经网络中通常指把实数映射到 0 和 1 之间的逻辑函数。输入越大，输出越接近 1。|sigmoid function;logistic sigmoid;logistic function|多标签分类可对每个类别分别用 sigmoid。
+hyperbolic tangent|双曲正切函数|深度学习|把实数平滑地压缩到 −1 和 1 之间，输入为零时输出也为零。|tanh;hyperbolic tangent function|
+softmax|软最大值函数|深度学习|把一组分数分别取指数，再除以指数之和，得到总和为 1 的概率分布。|softmax function;soft-max|所有分数同时加上同一个常数，概率不变。
+logits|未归一化分数|深度学习|模型在应用 softmax 或 sigmoid 之前给出的实数分数，可以为负，也无需加起来等于 1。|logit;未归一化得分|二分类中，经过 sigmoid 得到概率 p 的那个分数等于对数几率 log(p/(1−p))。
+forward pass|前向传播|深度学习|从输入出发，沿计算图逐步算出预测结果，训练时通常还会计算损失。|forward propagation;forward passes|
+backpropagation|反向传播|深度学习|从损失出发，用链式法则把梯度沿计算图向后传，求出损失对各参数的梯度。|back-propagation;back propagation;backprop;backward pass;backward propagation|反向传播计算梯度，优化器利用梯度更新参数。
+computational graph|计算图|深度学习|用节点和有向边记录计算操作及其依赖关系，便于按顺序求值和反向求导。|computation graph;computational graphs|
+automatic differentiation|自动微分|深度学习|把程序拆成可求导的基本操作，再按链式法则组合这些操作的导数。|autodiff;auto-differentiation|反向传播是反向模式自动微分在神经网络中的典型应用。
+vanishing gradient|梯度消失|深度学习|梯度向前面各层或更早时间步传播时逐渐变小，导致这些位置的参数很难学到东西。|vanishing gradients;vanishing gradient problem;gradient vanishing|
+exploding gradient|梯度爆炸|深度学习|梯度在反向传播中急剧增大，可能导致参数更新过大，甚至出现数值溢出。|exploding gradients;exploding gradient problem;gradient explosion|常用梯度裁剪限制更新前的梯度大小。
+dropout|随机失活|深度学习|训练时随机将一部分激活置零，减少网络对某些单元组合的依赖。常规推理时关闭。|drop-out;dropout layer|dropout rate → 置零的概率
+normalization|归一化、规范化|深度学习|按选定的统计量调整数据或激活的尺度。不同方法的关键区别在于哪些元素一起计算统计量。|normalisation;normalize;normalise;normalized;normalizing|归一化后的值不一定落在 0 和 1 之间。
+batch normalization|批归一化|深度学习|训练时按通道汇总一个小批量中的数值，减均值、除以带稳定项的标准差，再做可学习的缩放和平移。|BatchNorm;batch norm;BN;batch normalisation|推理时通常使用训练中积累的统计量。
+layer normalization|层归一化|深度学习|对单个样本指定维度上的特征做标准化，不依赖同批次的其他样本。|LayerNorm;layer norm;LN;layer normalisation|在序列模型中通常对每个位置的特征向量单独处理。
+root mean square layer normalization|均方根层归一化|深度学习|将向量各分量除以带稳定项的均方根，再施加可学习的缩放，省去减均值步骤。|RMSNorm;RMS normalization;RMS norm;root mean square normalization|
+residual connection|残差连接|深度学习|把输入绕过若干层，与这些层的输出相加，让分支只需学习相对于输入的改变量。|residual connections;residual shortcut|最简单的形式为 y = x + F(x)。
+skip connection|跳跃连接|深度学习|让较早层的特征绕过中间层，直接进入较晚层。两路特征可以相加，也可以拼接。|skip connections;shortcut connection;shortcut connections|残差连接是常见的跳跃连接。
+residual network|残差网络|深度学习|由一系列残差块组成的网络，借助相加的捷径让信号和梯度更容易穿过深层结构。|ResNet;ResNets;residual networks|
+recurrent neural network|循环神经网络|深度学习|反复使用同一组参数，结合当前输入和前一步状态更新记忆，从而处理序列。|RNN;RNNs;recurrent neural networks;recurrent network|
+hidden state|隐藏状态|深度学习|网络内部表示当前信息的向量。在循环网络中，它会传给下一时间步，携带此前的上下文。|hidden states|
+long short-term memory|长短期记忆网络|深度学习|一种循环网络，用输入门、遗忘门和输出门控制记忆的写入、保留与读取。|LSTM;LSTMs;long short-term memory network;long short term memory|
+gated recurrent unit|门控循环单元|深度学习|用更新门调节旧状态和新信息的混合比例，用重置门控制生成候选状态时参考多少历史。|GRU;GRUs;gated recurrent units|
+backpropagation through time|随时间反向传播|深度学习|把循环网络沿时间展开，再将各时间步对同一组共享参数的梯度贡献累加起来。|BPTT;back-propagation through time|truncated BPTT → 截断式随时间反向传播
+bottleneck|瓶颈；瓶颈层|深度学习|网络中用于压缩特征的狭窄部分。在性能分析中也指限制整体速度的环节。|bottlenecks;bottleneck layer|memory bandwidth bottleneck → 内存带宽瓶颈
+computer vision|计算机视觉|视觉|研究如何让计算机从图像和视频中识别物体、估计几何关系并理解场景。|CV|
+convolution|卷积|视觉|让一组共享权重在输入上滑动，对每个局部区域加权求和，得到新的特征图。|convolutions;convolutional layer;convolutional layers;conv|深度学习框架中常称为卷积的操作通常实际计算互相关。
+convolutional neural network|卷积神经网络|视觉|用卷积层从局部邻域提取模式，在不同位置共享参数，并逐层组合成更复杂的特征。|CNN;CNNs;ConvNet;ConvNets;convolutional neural networks|
+kernel|卷积核|视觉|在输入各位置重复使用的一小组权重，决定卷积层对哪些局部模式响应较强。|kernels;convolution kernel;convolutional kernel|kernel size → 卷积核大小
+stride|步幅|视觉|卷积核或池化窗口每次在输入上移动的距离。|strides|步幅为 2 时，窗口每次移动两个位置。
+padding|填充|视觉|在输入边缘补入额外的值，控制输出大小，并让窗口能覆盖原来的边界位置。||零填充在边缘补零，反射填充则镜像复制邻近内容。
+receptive field|感受野|视觉|能够影响某个输出单元的那片输入区域。随着卷积层叠加，深层单元通常能看到更大范围。|receptive fields|
+feature map|特征图|视觉|记录某种特征在不同空间位置上响应强弱的数组，也可泛指一层输出的多通道特征。|feature maps;activation map;activation maps|
+channel|通道|视觉|同一空间位置上不同类型的数值各占一个通道。图像通道可以是颜色，网络内部通道可以是学到的特征。|channels|RGB 图像有红、绿、蓝三个颜色通道。
+pooling|池化|视觉|把一个区域内的多个数值汇总成一个代表值，常用于减小特征图尺寸。|pooling layer;pooling layers|
+max pooling|最大池化|视觉|从每个窗口中取最大值，保留局部最强的响应。|max-pooling;MaxPool;maximum pooling|
+global average pooling|全局平均池化|视觉|对每个通道的所有空间位置求平均，把整张特征图压成每通道一个数。|GAP;global avg pooling|
+dilated convolution|空洞卷积|视觉|在卷积核的采样点之间留出间隔，在核参数数量不变的情况下扩大感受野。|atrous convolution;dilated convolutions|
+depthwise separable convolution|深度可分离卷积|视觉|先在每个输入通道内单独做空间卷积，再用 1×1 卷积混合通道，通常可以减少计算量。|depthwise separable convolutions;depthwise-separable convolution|
+transposed convolution|转置卷积|视觉|使用与某个卷积对应的转置线性映射，常用于学习如何把小特征图放大。|transposed convolutions;transpose convolution|转置卷积通常无法还原原始卷积的输入。
+downsampling|下采样|视觉|减小图像或特征图的空间分辨率，让后续层在更少的位置上计算。|downsample;down-sampling;downsampled|
+upsampling|上采样|视觉|增加图像或特征图的空间分辨率，可以通过插值或可学习的变换实现。|upsample;up-sampling;upsampled|
+image classification|图像分类|视觉|根据一整张图的内容预测一个或多个类别标签。||图像分类通常不要求给出物体的位置。
+object detection|目标检测|视觉|找出图像中有哪些目标、分别位于哪里，通常输出类别、置信分数和边界框。|object detector;object detectors|
+bounding box|边界框|视觉|用来圈出目标所在区域的矩形框，常用两个角点或中心点与宽高表示。|bounding boxes;bbox;bboxes|
+intersection over union|交并比|视觉|两个区域交集的面积除以并集的面积，用于衡量检测框或分割掩码的重合程度。|IoU;intersection-over-union;Jaccard index|两个非空区域完全重合时为 1，互不相交时为 0。
+non-maximum suppression|非极大值抑制|视觉|保留高分候选框，再剔除与它重合过多的低分框，减少同一物体的重复检测。|NMS;nonmaximum suppression;non-max suppression|
+semantic segmentation|语义分割|视觉|预测每个像素属于哪个类别，同类物体的不同个体使用相同类别标签。||画面里的两只猫都标为“猫”。
+instance segmentation|实例分割|视觉|为每个目标单独预测像素掩码，即使两个目标属于同一类别也会分开。||画面里的两只猫各有一张掩码。
+mask|掩码|视觉|标记哪些位置属于某个区域或应参与计算的数组。图像分割中常用它描出目标轮廓。|masks;segmentation mask;segmentation masks|binary mask → 二值掩码
+U-Net|U 形网络|视觉|先逐层降低分辨率提取上下文，再恢复分辨率，并通过跳跃连接补回细节。|UNet;U Net|常用于图像分割和扩散模型中的去噪。
+backbone|骨干网络|视觉|负责提取通用特征的主体网络，得到的特征可以交给不同任务的输出模块。|backbones;backbone network|同一骨干网络可搭配分类头或检测头。
+prediction head|预测头|视觉|接在共享特征之后、将特征转成特定任务预测结果的模块。|prediction heads;classification head;detection head;task head|检测模型可分别用分类头预测类别、用回归头预测坐标。
+patch|图像块|视觉|从图像中划出的一小块区域。模型可把每个图像块作为一个输入单元。|patches;image patch;image patches|一张 224×224 的图可分成 196 个互不重叠的 16×16 图像块。
+optical flow|光流|视觉|描述连续两帧图像中各位置的视觉内容在画面上如何移动的二维向量场。||
+data augmentation|数据增强|训练|通过变换已有样本，构造更多训练输入。若变换改变了预测目标，也要同步调整标签。|image augmentation;data augmentations|水平翻转图像时，检测框坐标也要一起翻转。
+image super-resolution|图像超分辨率|视觉|根据低分辨率图像估计更高分辨率的图像，尝试补出缺失的细节。|super-resolution;super resolution;image super resolution|生成的纹理可能与真实细节不同。
+generative model|生成模型|生成模型|学习数据的分布或给定条件下的分布，从中产生与训练数据具有相似规律的新样本。|generative models;generative modeling;generative modelling|
+latent variable|潜变量|生成模型|模型中无法直接观测、用来解释观测数据变化的变量。|latent variables|在人脸模型中，潜变量可能同时编码姿态、光线和表情。
+latent space|潜在空间|生成模型|用潜变量表示样本时，这些表示所在的空间。改变其中的坐标，解码结果也可能随之改变。|latent spaces|latent interpolation → 潜在空间插值
+autoencoder|自编码器|生成模型|先把输入编码成内部表示，再尝试从该表示重建输入，借此学习数据中的结构。|autoencoders;auto-encoder;auto-encoders;AE|
+reconstruction loss|重建损失|生成模型|衡量原始输入与模型重建结果之间的差异，误差越大，重建损失通常越高。|reconstruction error|可用原图与重建图逐像素的均方误差来衡量。
+variational autoencoder|变分自编码器|生成模型|编码器根据输入估计潜变量的分布，解码器从采样的潜变量重建输入。训练时还约束该分布接近先验。|VAE;VAEs;variational autoencoders;variational auto-encoder|
+reparameterization trick|重参数化技巧|生成模型|把随机采样改写成与参数无关的噪声和可微变换，让梯度能传回分布参数。|reparametrization trick;reparameterisation trick|高斯采样可写成 z = μ + σ ε，其中 ε 服从标准正态分布。
+evidence lower bound|证据下界|生成模型|观测数据对数边缘似然的一个下界。变分推断通过提高这个下界来拟合模型和近似后验。|ELBO;variational lower bound|在标准 VAE 中，它等于期望重建对数似然减去近似后验与先验的 KL 散度。
+generative adversarial network|生成对抗网络|生成模型|生成器尝试造出逼真的样本，判别器学习区分真实和生成的样本，两者通过对抗训练共同改进。|GAN;GANs;generative adversarial networks|
+generator|生成器|生成模型|将随机噪声或条件信息转化为合成样本的模型。在 GAN 中，它利用判别器给出的反馈改进样本。|generators|
+discriminator|判别器|生成模型|在生成对抗网络中学习区分真实样本和生成样本，并为生成器提供训练信号。|discriminators|
+mode collapse|模式崩溃|生成模型|生成模型只覆盖真实数据中的少数几类模式，输入不同的随机噪声也可能得到几乎相同的结果。||例如训练集含十类数字，生成器却总画出同一种数字。
+diffusion|扩散；扩散过程|生成模型|在生成建模中，通常指按时间逐步向数据加入噪声，使其逐渐接近简单的噪声分布。|forward diffusion;forward diffusion process|模型通过学习反向过程，从噪声逐步生成样本。
+diffusion model|扩散模型|生成模型|利用逐步加噪构造训练任务，再学习如何反向去噪，从随机噪声开始生成数据。|diffusion models;diffusion-based model|
+denoising|去噪|生成模型|根据带噪输入估计干净信号或其中的噪声，用于恢复原始数据或逐步生成样本。|denoise;denoiser;denoising step|
+denoising diffusion probabilistic model|去噪扩散概率模型|生成模型|用逐步添加高斯噪声的马尔可夫链破坏数据，再训练神经网络估计反向转移，从噪声逐步采样。|DDPM;DDPMs;denoising diffusion probabilistic models|
+denoising diffusion implicit model|去噪扩散隐式模型|生成模型|可复用 DDPM 的去噪网络，沿选定的时间步序列采样。常用的确定性版本可跳过许多中间步。|DDIM;DDIMs;denoising diffusion implicit models|
+noise schedule|噪声调度方案|生成模型|规定扩散过程中各个时间步的加噪强度，决定原始信号以多快的速度被噪声淹没。|noise schedules;noise scheduling|
+latent diffusion model|潜在扩散模型|生成模型|先用编码器把图像压缩成潜在表示，在这个空间中训练和运行扩散模型，最后再解码成图像。|LDM;latent diffusion;latent diffusion models|
+classifier-free guidance|无分类器引导|生成模型|采样时结合有条件和无条件的预测，把更新方向推向更符合给定条件的结果。|CFG;classifier free guidance|引导强度过大时，结果的多样性可能下降。
+score matching|得分匹配|生成模型|训练模型估计对数概率密度对样本坐标的梯度，从而学习数据分布在各位置的局部变化方向。|score-matching|
+normalizing flow|归一化流|生成模型|用一系列可逆变换把简单分布变成复杂分布，并通过变量替换公式计算样本密度。|normalizing flows;normalising flow|
+flow matching|流匹配|生成模型|指定从起始分布到数据分布的概率路径，训练网络预测沿路径移动样本所需的速度场。|flow-matching|生成时从噪声出发，沿学到的速度场积分。
+image inpainting|图像修复；局部重绘|生成模型|根据周围图像内容和可选条件，补全掩码指定区域的像素。|inpainting;inpaint|
+Fréchet Inception Distance|弗雷歇 Inception 距离|生成模型|用 Inception 网络提取真实图像和生成图像的特征，再比较两组特征拟合出的高斯分布。|FID;Frechet inception distance|同一评测设置下，数值越低，两组特征分布在该指标下越接近。
+epoch|训练轮次|训练|通常指模型完整遍历一次训练集。一个轮次一般包含多次参数更新。|epochs|训练集有 1000 个样本，批大小为 100，遍历一轮需要处理 10 批。
+batch|批次|训练|一次送入模型共同处理的一组样本。小批量训练每次仅使用训练集的一部分。|batches;mini-batch;mini-batches;minibatch;minibatches|
+batch size|批大小|训练|一个批次包含的样本数。在多设备训练中，需区分单个设备和所有设备合计的批大小。|batch sizes;batch-size|minibatch size → 小批量大小
+training step|训练步|训练|训练循环中的一次迭代，通常按参数更新次数计数。使用梯度累积时，一次更新可能需要处理多个小批次。|training steps;optimization step;optimizer step;update step;training iteration|
+optimizer|优化器|训练|根据梯度、学习率以及可能保存的历史信息，决定如何修改模型参数的算法。|optimizers;optimiser;optimisers|optimizer state → 优化器状态
+momentum|动量|训练|把此前的更新方向按衰减比例保留下来，与当前梯度合用，帮助优化沿持续一致的方向前进。|momentum term|相邻步骤的梯度方向反复变化时，动量可减弱振荡。
+AdaGrad|自适应梯度算法|训练|为每个参数累积过去的梯度平方和，用它的平方根调整步长。经常获得大梯度的参数，后续步长会变小。|adaptive gradient algorithm;AdaGrad optimizer|
+root mean square propagation|均方根传播算法|训练|用梯度平方的指数移动平均调整各参数的步长，让较早的梯度对当前更新的影响逐渐减弱。|RMSprop|
+Adam|自适应矩估计优化器|训练|分别追踪梯度及其平方的指数移动平均，校正初始偏差后，为各参数调整更新方向和步长。|adaptive moment estimation;Adam optimizer|
+AdamW|解耦权重衰减的 Adam 优化器|训练|在 Adam 的梯度更新之外单独收缩权重，避免权重衰减受到各参数自适应缩放的影响。|AdamW optimizer;Adam with decoupled weight decay|
+weight decay|权重衰减|训练|每次更新时让权重向零收缩一定比例，以限制权重过度增长。|weight-decay|使用 Adam 时，解耦权重衰减与在损失中加入 L2 惩罚通常不等价。
+learning rate schedule|学习率调度方案|训练|规定训练过程中学习率如何随进度或验证指标变化。|learning rate scheduling;learning rate scheduler;learning-rate schedule;LR scheduler|常见策略是先预热，再逐步降低学习率。
+warmup|预热|训练|在训练开始时将学习率从较小值逐渐升到目标值，降低初期更新过大造成的不稳定。|warm-up;learning rate warmup;learning rate warm-up;warmup steps|linear warmup → 线性预热
+cosine annealing|余弦退火|训练|沿半个余弦周期把学习率从较高值平滑降到较低值，中间降得快，两端降得慢。|cosine decay;cosine learning rate schedule|
+gradient clipping|梯度裁剪|训练|在更新参数前限制梯度大小，减轻异常大梯度造成的训练不稳定。|gradient clip;clip gradients|按全局范数裁剪时，超出阈值的梯度向量会整体等比例缩小。
+gradient accumulation|梯度累积|训练|连续处理多个小批次并累积梯度，之后统一更新一次参数，在显存有限时扩大有效批大小。|gradient accumulation steps|单卡每批 8 个样本，累积 4 批再更新，有效批大小为 32。
+weight initialization|权重初始化|训练|训练开始前给网络权重设定初值。合适的初始尺度能减少信号逐层放大或衰减的问题。|weight initialisation;parameter initialization|
+Xavier initialization|泽维尔初始化|训练|根据一层的输入和输出连接数共同设定初始权重的方差，常用于采用 tanh 的网络。|Glorot initialization;Xavier init;Glorot init|
+He initialization|何氏初始化|训练|考虑 ReLU 等激活会截去部分信号来确定初始权重尺度。采用 ReLU 时，常把方差设为 2 除以输入连接数。|Kaiming initialization;Kaiming init;He init|
+exponential moving average|指数移动平均|训练|每步将新值与旧平均值按固定比例混合，越早的数据权重越低。训练时可用它维护一份更平滑的模型参数。|EMA;exponentially weighted moving average|
+early stopping|早停|训练|当验证指标在若干次评估中不再改善时提前结束训练，常用于节省计算或缓解过拟合。|early-stopping|patience → 允许指标连续不改善的评估次数
+checkpoint|检查点|训练|训练过程中保存的模型状态，可用于恢复训练或加载模型做推理。要完整续训通常还需保存优化器状态等信息。|checkpoints;model checkpoint;model checkpoints|resume from a checkpoint → 从检查点恢复训练
+activation checkpointing|激活检查点；激活重计算|训练|前向传播时只保留部分中间结果，反向传播时重新计算其余结果，以额外计算换取显存。|gradient checkpointing;activation recomputation;gradient checkpoint|这里保留的是中间激活，与落盘保存模型参数用途不同。
+mixed precision training|混合精度训练|训练|在同一次训练中结合不同数值精度，让部分运算使用低精度以提高速度或节省显存，对敏感操作保留更高精度。|mixed precision;mixed-precision training;mixed-precision;automatic mixed precision;AMP|
+loss scaling|损失缩放|训练|反向传播前放大损失，得到梯度后再按相同比例缩回，减少小梯度在低精度计算中变成零的情况。|dynamic loss scaling|
+bfloat16|BF16 浮点格式|训练|一种 16 位浮点格式，指数位数与 FP32 相同，能覆盖相近的数值范围，但有效数字较少。|BF16|与 FP16 相比，BF16 能表示的数值范围更大，尾数精度更低。
+distributed training|分布式训练|训练|让多个设备或多台机器协作训练同一个模型，通过通信交换梯度、参数或中间结果。|distributed learning|
+data parallelism|数据并行|训练|各设备处理不同的样本，计算各自的梯度，再汇总梯度以保持模型更新一致。|data parallel;data-parallel;data parallel training|
+distributed data parallel|分布式数据并行|训练|在 PyTorch 中常指 DDP。各进程保留一份模型副本，反向传播时同步梯度，再分别更新参数。|DDP;DistributedDataParallel;distributed data parallelism|
+model parallelism|模型并行|训练|把模型的不同部分放到不同设备上，让它们共同完成一次前向或反向计算。|model parallel;model-parallel|张量并行和流水线并行都是模型并行方式。
+tensor parallelism|张量并行|训练|把单层中的大张量及相关运算拆给多台设备，同时计算，再通过通信组合各部分结果。|tensor parallel;tensor-parallel|例如将一个大矩阵按列切给多张显卡。
+pipeline parallelism|流水线并行|训练|把连续的网络层划成多个阶段交给不同设备，让各阶段同时处理不同的微批次。|pipeline parallel;pipeline-parallel|pipeline bubble → 某些阶段等待数据时出现的流水线空闲
+microbatch|微批次|训练|把一个较大的批次进一步拆成的小组，可分次送入设备，也可以让不同小组同时经过流水线的不同阶段。|micro-batch;microbatches;micro-batches;micro batch|
+sharding|分片|训练|将参数、梯度或优化器状态等拆成多份，分给不同设备保存，减少单个设备的存储压力。|shard;shards;sharded|parameter sharding → 参数分片
+fully sharded data parallel|全分片数据并行|训练|将模型参数、梯度及优化器状态分散到各设备，计算某一层时按需收集该层参数。|FSDP;fully sharded data parallelism;FullyShardedDataParallel|
+zero redundancy optimizer|零冗余优化器|训练|通过分片减少数据并行副本间的重复存储。三个阶段依次将优化器状态、梯度和参数纳入分片范围。|ZeRO;ZeRO optimizer|ZeRO-3 对这三类状态都做分片。
+all-reduce|全归约|训练|将所有参与设备上的数据按指定操作合并，再让每台设备都得到完整结果。|allreduce;all reduce|例如把各卡的梯度逐元素求和，并将和返回给每张卡。
+all-gather|全收集|训练|每台设备提供一份局部数据，通信结束后，每台设备都持有全部设备提供的数据。|allgather;all gather|分片训练可用它把分散的参数块拼成完整权重。
+reduce-scatter|归约分散|训练|先对各设备上的数据做归约，再把合并后的结果切分，每台设备只保留自己负责的一块。|reduce scatter;reducescatter|
+knowledge distillation|知识蒸馏|训练|让学生模型学习教师模型输出的概率分布或内部特征，把教师学到的行为迁移给学生。|distillation;KD;model distillation|教师对错误选项分配的概率也能传达类别之间的相似性。
+quantization|量化|深度学习|把权重或激活映射到有限的离散数值上，以更少的位数保存或计算，可能带来精度损失。|quantisation;quantize;quantized;quantised|post-training quantization → 训练后量化
+pruning|剪枝|深度学习|删除或置零一部分权重、通道或其他网络结构，以减少模型冗余。|model pruning;network pruning;weight pruning|只把零散权重置零，未必能让常规硬件跑得更快。
+contrastive learning|对比学习|训练|通过比较样本间的相似程度学习表示。常见做法是拉近正样本对，并相对推远负样本对。|contrastive training|同一张图的两种随机裁剪可以组成正样本对。
+self-supervised learning|自监督学习|训练|从数据自身构造训练目标，让模型在缺少人工标注时也能学习表示。|self-supervision;self-supervised;self supervised learning|例如遮住图像的一部分，让模型预测缺失的内容。

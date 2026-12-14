@@ -1,0 +1,72 @@
+ablation|消融|论文阅读|移除、替换或关闭某个组件，再比较性能变化，借此判断该组件在当前系统中的作用。|ablations;ablation study;ablation studies;消融实验;消融研究|去掉检索器后准确率从 80% 降到 75%，差值是 5 个百分点。
+ablate|消融掉|论文阅读|在对照版本里去掉或改动某个因素，观察它对结果的影响。|ablates;ablated;ablating|We ablate the planner. → 我们移除规划模块做对照。
+baseline|基线方法|论文阅读|用来衡量新方法表现的参照。可以是简单规则、已有强模型或当前系统的简化版。|baselines;基线|strong baseline → 有竞争力的基线方法
+benchmark|基准测试|论文阅读|把任务、测试样本、评价指标和测试规则组合起来，供不同方法比较。|benchmarks;benchmarking;评测基准|benchmark suite → 一组基准测试
+state of the art|当前最佳水平|论文阅读|在特定任务、评测设置和时间范围内，已报告的领先水平。|SOTA;state-of-the-art|读到 SOTA 时先看数据划分和推理预算是否一致。
+outperform|表现优于|论文阅读|在指定指标和测试条件下超过参照方法。|outperforms;outperformed;outperforming|outperform A by 3 points → 比 A 高 3 个点
+on par with|与……相当|论文阅读|作者认为两者在所讨论的指标上表现接近。这个措辞本身不能证明统计等效。|comparable to|on par with a larger model → 表现与更大的模型相当
+gain|性能增益|论文阅读|相对参照方法取得的改善。注意原文用的是绝对差值还是相对百分比。|gains;improvement;improvements|准确率从 50% 到 55%，提高 5 个百分点，相对提高 10%。
+trade-off|权衡|论文阅读|改善某一目标可能要牺牲另一个目标。|tradeoff;tradeoffs;trade-offs|accuracy–latency trade-off → 准确率与延迟之间的权衡
+empirical|基于实验或观测的|论文阅读|结论来自实际数据或实验结果，其适用范围取决于测试覆盖了哪些条件。|empirically|empirical evidence → 实验证据
+assumption|假设条件|论文阅读|分析或方法所依赖的前提。前提发生变化时，原结论可能需要重新检验。|assumptions|under mild assumptions → 在较弱的假设条件下
+formulation|形式化表述|论文阅读|把问题写成明确的输入、变量、目标和约束。|formulations;formulate;formulated|formulate generation as search → 将生成表述为搜索问题
+objective|优化目标|论文阅读|模型训练时要最小化或最大化的量，可能与最终用于评价的指标不同。|objectives;objective function;objective functions;目标函数|训练时最小化交叉熵，测试时可能报告准确率。
+surrogate|替代量|论文阅读|原目标难以直接计算或优化时，用来近似它的可操作量或模型。|surrogates;surrogate objective|surrogate loss → 替代损失
+proxy|代理指标|论文阅读|用容易观测的信号间接衡量真正关心的属性。|proxies;proxy metric|把点击率当成满意度的代理指标，可能会鼓励夸张标题。
+oracle|理想参照|论文阅读|实验中能使用通常拿不到的正确信息的参照方法，用来探索某个环节改善后有多大收益。|oracle model;oracle setting|oracle retrieval → 直接提供已知相关的材料。结果未必是严格上界。
+upper bound|上界|论文阅读|理论中指目标量不会超过的值。实验中也常指理想条件下估计的性能上限。|upper bounds|检查作者给出的是证明还是参照实验。
+lower bound|下界|论文阅读|保证目标量至少能达到的值。讨论损失和准确率时，数值增大的意义不同。|lower bounds|
+ground truth|真实标注|论文阅读|评测或监督学习中用作正确参照的数值、标签或答案。人工标注也可能有噪声。|ground-truth;gold label;gold labels;gold standard;真值|ground-truth trajectory → 作为参照的真实轨迹
+annotation|标注|论文阅读|人为或自动给样本补充标签、边界、评分或解释的过程，也指得到的结果。|annotations;annotate;annotated|annotation guidelines → 标注指南
+inter-annotator agreement|标注者间一致性|评估|衡量不同标注者独立判断同一批样本时有多一致。|IAA;inter-rater agreement|高一致性说明判断趋同，也可能存在共同偏差。
+human evaluation|人工评测|评估|由人根据统一标准给模型输出打分、排序或做成对选择。|human eval;人工评价|常见维度包括事实准确性、流畅度和有用性。
+pairwise comparison|成对比较|评估|一次对比同一输入下的两个输出，判断哪个更好或两者是否打平。|pairwise comparisons;pairwise evaluation|交换左右顺序再评一次，有助于发现位置偏差。
+win rate|胜率|评估|比较中获胜所占的比例。平局可以折半、单列或排除，分母要看具体定义。|win-rate;winrate|
+LLM-as-a-judge|大模型裁判|评估|用大语言模型按评分规则评价其他回答。裁判可能受答案顺序、篇幅和文风影响。|LLM judge;LLM as judge;LLM-as-judge;模型裁判|可用人工评测样本检查裁判的一致性。
+rubric|评分细则|评估|明确各评价维度以及不同分数需要满足哪些条件。|rubrics;scoring rubric|把“完整”细化成三个必须覆盖的要点。
+failure mode|典型失效方式|论文阅读|系统在特定条件下反复出现的一类错误。|failure modes;失效模式|例如检索到了证据，生成时却引用了另一段。
+error analysis|错误分析|论文阅读|按原因、类型或输入条件整理错误样本，判断方法在哪些情况下容易失败。||
+case study|案例分析|论文阅读|选取具体样本展示方法的行为或机制。个例能解释现象，整体频率还要看统计结果。|case studies|
+sensitivity analysis|敏感性分析|论文阅读|改变输入、参数或假设，观察结论对这些变化有多敏感。|敏感度分析|例如把检索条数从 2 调到 20，检查结论是否变化。
+robustness|鲁棒性|评估|输入受到扰动、带有噪声或环境略有变化时，系统维持表现的能力。|robust;稳健性|robustness to typos → 对拼写错误的容忍能力
+reproducibility|可复现性|论文阅读|在说明的条件下再次得到一致结果的能力。不同领域对复用代码、数据的要求可能不同。|reproducible|
+random seed|随机种子|论文阅读|用于初始化伪随机序列的值，常影响参数初值、数据顺序和采样。|seed;seeds;random seeds|averaged over five seeds → 取五个随机种子下的平均值
+held-out set|留出集|论文阅读|预先留出、不参与当前模型拟合的一部分数据，用来验证或测试。|held-out;heldout;held-out data;holdout set|held-out tasks → 训练时留出的任务
+data leakage|数据泄漏|评估|训练或选择模型时意外利用了预测时本来无法获得的信息，导致评测结果偏高。|leakage;数据泄露|例如用全体样本的标签构造训练特征。
+data contamination|数据污染|评估|在大模型评测中常指训练数据含测试题、答案或近似复本，使成绩混入记忆效应。|test set contamination;benchmark contamination;contamination|
+out-of-distribution|分布外|评估|测试样本来自与训练数据不同的分布。|OOD;分布外泛化|用新闻训练的分类器转去处理病历，可能遇到分布外输入。
+in-distribution|分布内|评估|样本来自与训练数据相同或近似相同的分布。|分布内数据|分布内样本也可以是训练时没见过的新样本。
+distribution shift|分布偏移|评估|训练与实际使用时，输入、标签或两者之间的关系发生变化。|distributional shift;dataset shift;分布漂移|
+zero-shot|零样本|论文阅读|针对当前目标任务或类别，没有提供专门示例就要求模型完成预测。|zero-shot learning;zero shot;零样本学习|提示里只有任务说明时，常称 zero-shot prompting。
+few-shot|少样本|论文阅读|仅给少量任务示例就让模型完成任务。示例可能放在提示中，也可能用于更新参数。|few-shot learning;few shot;小样本学习;少样本学习|5-shot 的计数单位可能是每类，也可能是整条提示。
+in the wild|真实使用环境中|论文阅读|在实验室之外的自然数据或实际使用条件下考察方法。|in-the-wild|in-the-wild images → 在自然场景中采集的图像
+downstream|下游|论文阅读|利用前一阶段产物执行的后续任务或步骤。|downstream task;downstream tasks;下游任务|先预训练编码器，再用它做情感分类，分类就是下游任务。
+upstream|上游|论文阅读|为后续任务提供模型、表示或输入的前置阶段。|upstream task|上游检索遗漏证据，可能导致下游生成出错。
+end-to-end|端到端|论文阅读|从原始输入一直到最终输出进行整体训练或评测。具体指哪一种要看修饰的名词。|end to end;E2E|end-to-end latency → 从请求发出到完整结果返回的总耗时
+scalability|可扩展性|论文阅读|数据、模型或请求规模增加时，方法能否在可接受的资源成本下继续工作。|scalable|
+computational overhead|额外计算开销|论文阅读|为加入某个机制，相比原流程多出的时间、计算量或资源需求。|overhead;overheads|negligible overhead → 额外开销很小
+wall-clock time|实际耗时|论文阅读|从任务开始到结束经过的时间，包括等待和通信。|wall time;wall-clock|
+order of magnitude|数量级|论文阅读|按十倍尺度比较两个量的大小。|orders of magnitude|two orders of magnitude → 约一百倍
+non-trivial|非平凡的|论文阅读|在理论语境中指不能直接推出，在实验语境中也可表示影响不可忽略。|nontrivial|a non-trivial gain → 可观的增益
+inductive bias|归纳偏置|机器学习|当多种规律都符合训练数据时，模型结构或学习方法让它更倾向于某些规律。|inductive biases;归纳偏好|卷积在不同位置共享参数，体现了对局部模式重复出现的偏好。
+cross-validation|交叉验证|评估|轮换不同数据子集做训练与验证，汇总多次结果，估计模型表现或选择超参数。|CV;cross validation;k-fold cross-validation;交叉检验|五折交叉验证中，每份数据轮流做一次验证集。
+training set|训练集|机器学习|用于拟合模型参数的样本集合。|train set;training data;训练数据|
+validation set|验证集|机器学习|用于选择超参数、检查训练进展或确定何时停止训练的数据。|development set;dev set;validation data;开发集|反复据此调参后，分数可能偏乐观。
+test set|测试集|机器学习|在模型选择完成后，用于估计最终表现的保留数据。|test data;测试数据|
+dataset|数据集|机器学习|为训练、分析或评测而组织起来的一组样本。|datasets;data set;data sets|
+confidence interval|置信区间|统计|用抽样数据构造的参数估计区间。若反复按同样方式抽样和构造，95% 置信区间在相应假设下约有 95% 能覆盖真值。|CI;confidence intervals;95% CI|
+p-value|p 值|统计|在原假设和检验前提成立时，得到至少像已观察结果这么极端的检验统计量的概率。|p value;p-values;p值|它不能直接告诉你原假设成立的概率。
+statistical significance|统计显著性|统计|检验结果达到预先设定的显著性标准，表明数据与原假设不太相符。|statistically significant;显著性|样本很大时，很小的差异也可能显著。
+effect size|效应量|统计|描述差异或关联有多大的量，可以使用原始单位，也可以标准化后报告。|effect sizes|
+bootstrap|自助法|统计|从已有样本中有放回地重复抽样，用各次计算出的统计量估计不确定性。|bootstrapping;bootstrap sampling;自举法|比较两个模型时，可以按样本成对重采样，保留预测之间的对应关系。
+statistical inference|统计推断|统计|根据有限样本推断总体的性质或未知参数，并评估推断的不确定性。|inference;统计推理|例如用抽样调查估计总体比例及其置信区间。
+representation|表示|深度学习|模型内部用来编码输入特征的信息形式，例如向量、特征图或一组隐藏状态。|representations;表征|representation learning → 表征学习
+tensor|张量|数学|在深度学习中通常指多维数组，常用不同轴分别表示批次、序列位置和特征。|tensors|形状为 [8, 512, 768] 的张量可以表示 8 条序列、每条 512 个位置、每个位置 768 维。
+training|训练|机器学习|利用数据和目标信号调整模型参数的过程。|train;trained|training dynamics → 训练过程中模型行为的变化
+prediction|预测|机器学习|模型根据输入给出的估计结果，可以是类别、数值或概率分布。|predict;predictions;predicts;predicted|
+throughput|吞吐量|推理|系统在单位时间内处理的工作量。测量时要看单位是请求、样本，还是词元。|吞吐率|批处理可能提高总吞吐量，同时让单个请求等待更久。
+latency|延迟|推理|从发出请求到指定事件发生所经过的时间，如收到首个词元或完整回答。|latencies;时延|p95 latency → 约 95% 的请求不会超过的延迟
+scaling law|规模定律|语言模型|描述模型规模、训练数据量或计算量与性能之间经验规律的关系式，常在一定范围内呈幂律。|scaling laws;缩放定律|
+multimodal|多模态的|深度学习|同时涉及多种类型的信息，如文字、图像和声音。|multimodality;multi-modal;多模态|multimodal fusion → 多模态融合
+vision-language model|视觉语言模型|深度学习|把图像或视频与语言联系起来的模型，可用于图文匹配、图像描述或视觉问答。|VLM;VLMs;vision language models;vision-language models;视觉大语言模型|
+graph neural network|图神经网络|深度学习|在由节点和边组成的图上学习表示，常通过聚合相邻节点的消息来更新每个节点。|GNN;GNNs;graph neural networks|分子图中，节点可代表原子，边代表化学键。

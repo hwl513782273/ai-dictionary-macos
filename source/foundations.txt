@@ -1,0 +1,143 @@
+scalar|标量|数学|单个数值，常用来表示损失、温度等只有大小的量。|scalars|scalar multiplication → 数乘
+vector|向量|数学|按顺序排列的一组数，每个位置对应一个坐标。|vectors|二维向量 (3, 4) 的欧氏长度是 5。
+matrix|矩阵|数学|由行和列组成的数表，可表示从一个向量空间到另一个向量空间的线性映射。|matrices|一个 3×2 的矩阵可把二维列向量变成三维列向量。
+dimension|维度|数学|在线性空间中，维度等于一组基包含的向量数。描述数组时也可指某个轴。|dimensions;dimensionality|feature dimension → 特征维度
+transpose|转置|数学|把矩阵的行与列互换，记作 Aᵀ。|transposed;transposition|转置后，m×n 矩阵变为 n×m 矩阵。
+identity matrix|单位矩阵|数学|主对角线全为 1、其余位置全为 0 的方阵。它乘在相容矩阵的左侧或右侧都不改变原矩阵。|identity matrices|
+inverse matrix|逆矩阵|数学|若方阵 A 与 B 相乘满足 AB＝BA＝I，则 B 是 A 的逆，记作 A⁻¹。|matrix inverse;inverse matrices|singular matrix → 不可逆矩阵
+dot product|点积|数学|两个实向量对应坐标逐项相乘再求和，得到一个标量。|dot products;scalar product|向量 (1, 2) 和 (3, 4) 的点积为 11。
+inner product|内积|数学|给两个向量赋予一个标量的运算，满足线性、共轭对称和正定等条件，可用来定义长度与夹角。|inner products|实向量的标准内积就是点积。
+outer product|外积|数学|取两个实向量的所有坐标配对相乘，组成矩阵 xyᵀ。|outer products|长度分别为 m 和 n 的向量做外积，结果为 m×n 矩阵。
+Hadamard product|逐元素积|数学|两个同形矩阵在对应位置相乘，结果的形状保持不变。|elementwise product;element-wise product;Schur product|常写作 A ⊙ B。
+norm|范数|数学|衡量向量或矩阵大小的函数，满足非负性、正定性、绝对齐次性和三角不等式。|norms|unit norm → 范数为 1
+L1 norm|L1 范数|数学|向量各坐标绝对值之和。|L1-norm;ℓ1 norm;L₁ norm|向量 (−3, 4) 的 L1 范数是 7。
+L2 norm|L2 范数|数学|向量各坐标的模平方求和后再开平方，即欧氏长度。|L2-norm;ℓ2 norm;L₂ norm;Euclidean norm|向量 (−3, 4) 的 L2 范数是 5。
+Euclidean distance|欧氏距离|数学|两个点坐标之差的 L2 范数，对应空间中的直线距离。|Euclidean distances;L2 distance|
+cosine similarity|余弦相似度|数学|两个非零实向量夹角的余弦，等于点积除以两者长度之积。|cosine similarities|方向相同取 1，正交取 0，方向相反取 −1。
+orthogonal|正交的|数学|两个向量的内积为零时称为正交。实空间中两个非零正交向量彼此垂直。|orthogonality|orthogonal projection → 正交投影
+basis|基|数学|一组线性无关的向量，空间中的任意向量都能表示成它们的线性组合。||orthonormal basis → 标准正交基
+rank|秩|数学|矩阵里能选出的线性无关列向量的最大数目。改为选取行向量，得到的数目相同。|matrix rank|low-rank approximation → 低秩近似
+eigenvalue|特征值|数学|若非零向量 v 满足 Av＝λv，标量 λ 就是矩阵 A 对应的特征值。|eigenvalues|largest eigenvalue → 最大特征值
+eigenvector|特征向量|数学|经过某个线性变换后，结果仍是自身标量倍数的非零向量。|eigenvectors|同一个特征向量乘以任意非零常数后仍是特征向量。
+singular value decomposition|奇异值分解|数学|把实矩阵写成 UΣVᵀ，其中 U 和 V 为正交矩阵，Σ 的对角线排列着非负奇异值。|SVD;singular-value decomposition|truncated SVD → 截断奇异值分解
+positive semidefinite|半正定的|数学|对实对称矩阵 A，若任意实向量 x 都满足 xᵀAx ≥ 0，则 A 半正定。|positive semi-definite;PSD;positive semidefinite matrix|协方差矩阵是半正定矩阵。
+derivative|导数|数学|函数在某一点的瞬时变化率，反映输入发生微小变化时输出如何变化。|derivatives|first derivative → 一阶导数
+partial derivative|偏导数|数学|保持其他自变量不变时，函数对其中一个变量的导数。|partial derivatives|
+gradient|梯度|数学|标量函数各个偏导数组成的向量。非零梯度指向欧氏距离下函数局部上升最快的方向。|gradients|gradient magnitude → 梯度大小
+Jacobian|雅可比矩阵|数学|把向量函数每个输出对每个输入的偏导数排成矩阵，描述局部线性变化。|Jacobian matrix;Jacobians|常用约定下，m 个输出、n 个输入对应 m×n 的雅可比矩阵。
+Hessian|海森矩阵|数学|标量函数的二阶偏导数组成的矩阵，用来描述函数在各方向的局部曲率。|Hessian matrix;Hessians|positive definite Hessian → 正定海森矩阵
+chain rule|链式法则|数学|计算复合函数的导数时，沿依赖路径把各层导数相乘，再将不同路径的贡献相加。||若 y＝f(g(x))，则 y′＝f′(g(x))g′(x)。
+argmax|最大值点|数学|使函数取得最大值的输入或输入集合。|arg max|若得分为 [0.1, 0.7, 0.2]，从 0 开始计数的 argmax 为 1，最大值为 0.7。
+argmin|最小值点|数学|使函数取得最小值的输入或输入集合。|arg min|训练时常用 argmin 表示让目标函数最小的参数。
+random variable|随机变量|统计|把随机试验的每种结果映射到数值的函数。|random variables|掷两枚硬币时，正面出现的次数是一个随机变量。
+probability distribution|概率分布|统计|描述随机变量落入不同取值集合的概率。|probability distributions;distribution;distributions|class distribution → 类别分布
+probability density function|概率密度函数|统计|描述连续型随机变量的概率在各位置有多密集。对某段区间积分才得到落入该区间的概率。|PDF;probability density|某一点的概率密度可以大于 1。
+cumulative distribution function|累积分布函数|统计|给出随机变量不超过某个值的概率，写作 F(x)＝P(X ≤ x)。|CDF;cumulative distribution|
+conditional probability|条件概率|统计|在某个条件已经成立的前提下，另一个事件发生的概率。|conditional probabilities|已知邮件含某个词时，它是垃圾邮件的概率。
+joint distribution|联合分布|统计|描述多个随机变量同时取值的概率规律，保留了它们之间的依赖关系。|joint distributions;joint probability distribution|
+marginal distribution|边缘分布|统计|从联合分布中对其余变量求和或积分后得到的分布。|marginal distributions;marginal probability distribution|marginalization → 边缘化
+independent and identically distributed|独立同分布|统计|样本彼此独立，且每个样本都服从同一个概率分布。|i.i.d.;IID;independent identically distributed|独立性与分布相同是两个条件。
+expectation|期望|统计|用概率作为权重，对随机变量的取值求平均。|expected value;mathematical expectation|公平六面骰子点数的期望为 3.5。
+mean|均值|统计|说到样本时，通常指把所有观测值相加再除以样本数。说到分布时，通常指期望。|arithmetic mean;sample mean|均值容易受极端值影响。
+median|中位数|统计|把数据排序后位于中间的数。样本量为偶数时通常取中间两个数的平均值。|medians|数据 1、2、100 的中位数是 2。
+quantile|分位数|统计|按累计概率划分分布的位置。p 分位数通常取使累积分布函数达到或超过 p 的最小值。|quantiles|第 0.5 分位数对应中位数。
+variance|方差|统计|随机变量与其均值之差的平方的期望。在模型分析中，方差衡量更换训练样本后预测的波动。|variances|high variance → 高方差
+standard deviation|标准差|统计|方差的平方根，用与原始观测值相同的单位衡量数据的离散程度。|SD;std;standard deviations|
+standard error|标准误|统计|估计量在重复抽样下的标准差，反映估计结果随样本变化的程度。|SE;standard errors|独立同分布样本的均值标准误常估计为样本标准差除以 √n。
+covariance|协方差|统计|两个变量各自减去均值后，其乘积的期望。正值表示二者倾向于同向变化。|covariances|协方差为零也可能存在非线性依赖。
+covariance matrix|协方差矩阵|统计|把多个随机变量两两之间的协方差排成方阵，对角线上是各变量的方差。|covariance matrices|
+correlation|相关性|统计|反映变量间的关联程度。常用的皮尔逊相关系数用标准差归一化协方差，衡量线性关联。|correlations;Pearson correlation;Pearson correlation coefficient|相关性本身无法确定因果关系。
+Gaussian distribution|高斯分布|统计|也叫正态分布。一维时由均值和方差决定，密度曲线关于均值对称，呈钟形。|normal distribution;Gaussian;Gaussians|standard normal distribution → 标准正态分布
+Bernoulli distribution|伯努利分布|统计|只有 0 和 1 两种结果的分布，取 1 的概率为 p，取 0 的概率为 1−p。|Bernoulli|单次点击与否可用伯努利分布建模。
+uniform distribution|均匀分布|统计|离散时各候选值等可能，连续时在规定区域内概率密度恒定。|uniform distributions|在 [0, 1] 上均匀采样时，长度相同的子区间有相同概率。
+prior|先验分布|统计|在纳入本次观测数据之前，用来表达对未知量已有认识的分布。|priors;prior distribution;prior probability|class prior → 类别先验概率
+posterior|后验分布|统计|结合先验和观测数据后，对未知量得到的更新分布。|posteriors;posterior distribution;posterior probability|posterior mean → 后验均值
+likelihood|似然|统计|固定观测数据，把模型赋给这些数据的概率或密度看成参数的函数。|likelihoods;likelihood function|似然用于比较参数对数据的解释能力，本身未必对参数归一化。
+log-likelihood|对数似然|统计|对似然取对数。独立样本的似然相乘，取对数后便可逐项相加。|log likelihood;loglikelihood|
+Bayes' theorem|贝叶斯定理|统计|按观测证据更新概率的公式。后验概率等于似然乘以先验概率，再除以证据的边缘概率。|Bayes theorem;Bayes’ theorem;Bayes' rule;Bayes rule|
+maximum likelihood estimation|最大似然估计|统计|选择使已观察数据的似然最大的参数值。|MLE;maximum likelihood estimator;maximum-likelihood estimation|独立抛硬币 10 次出现 7 次正面，正面概率的最大似然估计为 0.7。
+maximum a posteriori estimation|最大后验估计|统计|选取后验概率或后验密度最大的参数作为点估计，同时考虑数据与先验。|MAP;MAP estimation;maximum a posteriori;MAP estimate|后验众数与后验均值可能不同。
+bias|偏差、偏置|统计|估计偏差是估计量的期望减去真实值。在模型公式中，bias 也常指额外加上的常数项。|biases;偏置项|在 y＝wx＋b 中，b 是偏置项。sampling bias 指抽样偏差。
+bias-variance tradeoff|偏差与方差的权衡|统计|在平方误差下，模型过于简单容易产生系统性偏差，过于灵活则可能对训练样本的变化更敏感。|bias-variance trade-off;bias–variance tradeoff;bias variance tradeoff|
+entropy|熵|统计|衡量分布的不确定性，等于事件自信息的期望。有限个结果等可能时，熵达到最大。|Shannon entropy|用以 2 为底的对数时，公平硬币每次投掷的熵为 1 比特。
+cross-entropy|交叉熵|统计|用预测分布给真实结果分配概率，再按真实分布对这些概率的负对数求平均。|交叉熵损失;交叉熵损失函数;cross entropy;cross-entropy loss;cross entropy loss|标签唯一确定时，单个样本的损失为正确类别预测概率的负对数。
+Kullback-Leibler divergence|KL 散度|统计|在分布 P 下，对概率比 P/Q 的对数取期望，衡量用 Q 近似 P 的差异。|KL divergence;KLD;Kullback–Leibler divergence;relative entropy;KL-divergence|交换 P 和 Q 后，散度通常会改变。
+mutual information|互信息|统计|衡量知道一个变量后，另一个变量的不确定性平均减少了多少。也等于联合分布与边缘分布乘积之间的 KL 散度。|MI|两个随机变量独立时，互信息为零。
+estimator|估计量|统计|根据样本计算未知参数的规则。把具体样本代入后得到的数值称为估计值。|estimators|unbiased estimator → 无偏估计量
+loss|损失|优化|给预测结果打出的代价分数，数值越大通常表示预测与目标相差越远。|损失函数;losses;loss function;loss functions|training loss → 训练损失
+empirical risk|经验风险|优化|在已有样本上计算的平均损失，用它来估计模型在真实分布下的期望损失。||empirical risk minimization → 经验风险最小化
+regularization|正则化|优化|通过对参数或模型行为施加偏好，限制模型过度迎合训练数据。|regularisation;regularizer;regulariser|regularization term → 正则项
+L1 regularization|L1 正则化|优化|在最小化目标中加入参数绝对值之和的惩罚，常使部分参数恰好变成零。|L1 regularisation;L1 penalty;L1-regularization|可用于筛选特征。
+L2 regularization|L2 正则化|优化|在最小化目标中加入参数平方和的惩罚，使模型倾向于使用较小的权重。|L2 regularisation;L2 penalty;L2-regularization|
+convex function|凸函数|优化|在凸定义域中，连接函数图像上任意两点的线段都位于对应图像的上方或与其重合。|convex functions;convexity|凸函数在凸集上的局部极小点也是全局极小点。
+convex optimization|凸优化|优化|在凸可行域内最小化凸函数，或等价地最大化凹函数。|convex optimisation|
+constraint|约束条件|优化|参数或解必须满足的限制，通常写成等式或不等式。|constraints|non-negativity constraint → 非负约束
+Lagrange multiplier|拉格朗日乘子|优化|在拉格朗日函数中与约束项相乘的辅助变量，用来把约束纳入求解过程。|Lagrange multipliers;Lagrangian multiplier|
+gradient descent|梯度下降|优化|每一步沿目标函数梯度的反方向移动参数，步长由学习率和梯度大小共同决定。|GD;gradient-descent|更新公式为 θ ← θ − η∇L(θ)。
+stochastic gradient descent|随机梯度下降|优化|每次随机抽取一个或一小批样本来估计梯度，并据此更新参数。|SGD;stochastic gradient-descent|每步计算成本较低，但更新方向会随抽样波动。
+learning rate|学习率|优化|控制每一步参数更新幅度的系数。过大可能导致振荡，过小可能让训练进展缓慢。|LR;learning rates;step size|learning rate schedule → 学习率调整方案
+convergence|收敛|优化|随着迭代进行，某个量逐渐趋近确定的值。具体对象可能是损失、参数或梯度范数。|converge;converges;converged;converging|损失收敛并不保证找到了全局最优解。
+local minimum|局部极小值|优化|在某点附近找不到更小的函数值，该点取得的值就是局部极小值。|local minima|更远处仍可能有更低的函数值。
+global minimum|全局最小值|优化|函数在整个可行域上能取到的最小值。|global minima|多个不同的参数点可以取得同一个全局最小值。
+saddle point|鞍点|优化|在优化中，通常指梯度为零，但附近同时存在更高和更低函数值的点。|saddle points|函数 x²−y² 在原点有鞍点。
+closed-form solution|闭式解|优化|能用约定的一组运算和函数，以有限长度公式直接表示的解。|closed form solution;closed-form solutions;closed form|有闭式解也可能为了数值稳定性而采用迭代求解。
+machine learning|机器学习|机器学习|从数据或交互经验中学习规律，让系统能对新输入作出预测或决策。|ML|
+supervised learning|监督学习|机器学习|利用输入和对应的目标值训练模型，让它能为新输入预测目标。|supervised training|用历史成交价训练房价预测模型。
+unsupervised learning|无监督学习|机器学习|不依赖人工提供的目标标签，从数据中寻找结构或规律。||按消费行为把客户聚成若干组。
+semi-supervised learning|半监督学习|机器学习|结合少量有标签样本和通常更多的无标签样本来训练模型。|semi supervised learning;semisupervised learning|
+classification|分类|机器学习|根据输入判断所属的类别，可以预测一个或多个离散标签。|classification task|binary classification → 二分类
+regression|回归|机器学习|根据输入预测数值型目标，常用于估计给定条件下的平均结果。|regression task|预测气温是回归任务，判断是否下雨通常是分类任务。
+feature|特征|机器学习|模型用来表示或区分样本的属性，可以直接观测，也可以由其他数据计算得到。|features|feature engineering → 特征工程
+label|标签|机器学习|与样本对应的目标信息，常指类别编号或人工标注的答案。|labels|noisy labels → 含错误或不确定性的标签
+parameter|参数|机器学习|决定模型如何把输入映射到输出的量，通常从训练数据中估计。|parameters;model parameters|在线性回归中，各特征的系数是模型参数。
+hyperparameter|超参数|机器学习|控制训练过程或模型结构的设置，通常在一次训练开始前指定，也可由外部搜索过程选取。|hyperparameters;hyper-parameter;hyper-parameters|例如学习率、树的最大深度。
+generalization|泛化|机器学习|模型把训练中学到的规律用于未见样本的能力。|generalisation;generalize;generalise;generalizes|generalization gap → 泛化差距
+overfitting|过拟合|机器学习|模型把训练样本中特有的偶然波动也学了进去，导致在新数据上表现变差。|overfit;overfits;over-fitting|训练误差持续下降而验证误差回升，是常见信号。
+underfitting|欠拟合|机器学习|模型连训练数据中的主要规律都没有学好，可能由表达能力不足或训练不充分引起。|underfit;underfits;under-fitting|
+normalization|归一化|机器学习|按指定规则调整数值尺度。常见做法有把数据映射到固定区间，或把向量缩放到单位长度。|normalisation;normalize;normalise;normalized;normalised|min-max normalization → 最小最大归一化
+standardization|标准化|机器学习|常指特征减去均值再除以标准差，使不同量纲的特征更容易比较。|standardisation;standardize;standardise;standardized;standardised;z-score normalization|处理测试数据时应沿用从训练数据估计的均值和标准差。
+linear regression|线性回归|机器学习|用特征的加权和加上截距预测数值，常通过最小化残差平方和来拟合。||multiple linear regression → 多元线性回归
+least squares|最小二乘法|机器学习|选择让观测值与拟合值之间的差的平方和最小的参数。|least-squares;ordinary least squares;OLS|
+ridge regression|岭回归|机器学习|在线性回归的最小二乘目标中加入系数的平方和惩罚，缓解特征高度相关时估计不稳定的问题。|ridge regression model|
+lasso|套索回归|机器学习|在线性回归中对系数绝对值之和施加惩罚，使部分系数变为零，从而筛选变量。|lasso regression;least absolute shrinkage and selection operator|
+logistic regression|逻辑回归|机器学习|二分类时，把特征的线性组合通过 sigmoid 函数映射为正类概率。||名称中虽有 regression，它常用于分类。
+support vector machine|支持向量机|机器学习|通过寻找能让两类样本间隔尽量大的决策边界来分类，可用核函数处理非线性关系。|SVM;SVMs;support vector machines|支持向量是决定边界位置的关键样本。
+kernel|核函数|机器学习|在核方法中，核函数直接计算两个样本映射到特征空间后的内积，省去显式构造特征的过程。|kernel function;kernel functions;kernels|RBF kernel → 径向基函数核
+k-nearest neighbors|K 近邻法|机器学习|找出离新样本最近的 k 个训练样本，用它们的类别投票或目标值平均来预测。|KNN;k近邻;k近邻算法;k-NN;k nearest neighbors;k-nearest neighbours;k-nearest neighbor|
+naive Bayes|朴素贝叶斯|机器学习|假设给定类别后各特征相互独立，利用贝叶斯定理估计样本所属类别。|naïve Bayes;naive Bayes classifier|
+decision tree|决策树|机器学习|逐层根据特征值提出判断，把样本分到不同分支，最后在叶节点给出预测。|decision trees|
+random forest|随机森林|机器学习|用随机抽样的数据训练多棵决策树，在节点分裂时随机选取候选特征，再汇总各棵树的预测。|random forests|
+ensemble|集成模型|机器学习|把多个模型的预测组合起来，利用不同模型之间的差异减少单一模型的错误。|ensembles;ensemble learning|weighted ensemble → 加权集成
+bagging|自助聚合|机器学习|从训练集反复有放回抽样，分别拟合多个模型，再平均预测或投票，通常可降低方差。|bootstrap aggregating|
+boosting|提升法|机器学习|依次训练多个较简单的模型，让后续模型重点弥补已有组合的不足。||AdaBoost 会提高被错分样本的权重。
+gradient boosting|梯度提升|机器学习|每轮用新模型拟合当前损失对预测值的负梯度，再把新模型加入已有组合。|gradient boosting machine;GBM|平方损失下，新模型拟合的方向就是当前残差。
+clustering|聚类|机器学习|依据样本之间的相似性或密度结构，把样本划分成若干组。|cluster analysis|组内样本通常比组间样本更相似。
+k-means|K 均值聚类|机器学习|反复把样本分给最近的中心，再用组内均值更新中心，以减小组内距离平方和。|kmeans;k means;k-means clustering|需要预先指定簇数 k。
+dimensionality reduction|降维|机器学习|把高维数据转换为更少的坐标，同时尽量保留对目标任务有用的信息。|dimension reduction;dimensionality-reduction|
+principal component analysis|主成分分析|机器学习|在中心化数据中依次寻找彼此正交、能保留最多剩余方差的投影方向。|PCA;principal components analysis|第一主成分对应协方差矩阵最大特征值的方向。
+confusion matrix|混淆矩阵|评估|将真实类别和预测类别交叉列出，统计各种预测组合出现的次数。|confusion matrices|读图时先看清哪一轴是真实类别。
+true positive|真正例|评估|实际为正类，模型也预测为正类的样本。|TP;true positives|TP 也可表示这类样本的数量。
+false positive|假正例|评估|实际为负类，却被模型误判为正类的样本。|FP;false positives|若垃圾邮件为正类，误拦正常邮件就是假正例。
+true negative|真负例|评估|实际为负类，模型也预测为负类的样本。|TN;true negatives|
+false negative|假负例|评估|实际为正类，却被模型漏判成负类的样本。|FN;false negatives|若垃圾邮件为正类，漏掉一封垃圾邮件就是假负例。
+accuracy|准确率|评估|全部样本中，预测类别与真实类别一致的比例。|classification accuracy;accuracies|负类占 99% 时，全部猜成负类也能达到 99% 的准确率。
+precision|精确率、查准率|评估|模型预测为正类的样本中，实际为正类的比例。|positive predictive value;PPV|精确率＝TP / (TP＋FP)。检索时关注返回结果中有多少是相关的。
+recall|召回率、查全率|评估|实际为正类的样本中，被模型正确识别的比例。|sensitivity;真正例率;true positive rate;TPR|召回率＝TP / (TP＋FN)。检索时关注所有相关结果中找回了多少。
+specificity|特异度|评估|实际为负类的样本中，被模型正确判为负类的比例。|true negative rate;TNR|特异度＝TN / (TN＋FP)。
+false positive rate|假正率|评估|实际为负类的样本中，被误判为正类的比例。|FPR;false-positive rate|假正率＝FP / (FP＋TN)，也等于 1 减去特异度。
+F1 score|F1 分数|评估|精确率与召回率的调和平均。两项中只要有一项很低，F1 就很难高。|F1;F1-score;F1 measure;F1-measure;F₁|F1＝2TP / (2TP＋FP＋FN)。
+decision threshold|决策阈值|评估|把连续得分转成类别判断的分界值。|classification threshold;decision thresholds|当分数越高越像正类时，降低阈值通常能提高召回率，也会带来更多误报。
+ROC curve|受试者工作特征曲线|评估|改变二分类阈值，以假正率为横轴、真正率为纵轴画出的曲线。|ROC;receiver operating characteristic curve;ROC curves|曲线越靠近左上角，通常表示分类器越能区分两类样本。
+area under the curve|曲线下面积|评估|用一个数概括某条曲线下方的面积。分类论文中单写 AUC 常指 ROC 曲线下面积。|AUC|PR-AUC 与 ROC-AUC 使用不同的坐标轴。
+ROC-AUC|ROC 曲线下面积|评估|衡量正样本得分排在负样本之前的能力。随机各取一个正负样本，正样本得分更高算 1 分，平局算半分，平均得分就是 ROC-AUC。|AUROC;ROC AUC;AUC-ROC;area under the ROC curve|
+precision-recall curve|精确率与召回率曲线|评估|改变决策阈值，以召回率为横轴、精确率为纵轴作图，展示找得全与找得准之间的关系。|PR curve;PRC;precision–recall curve;precision recall curve|
+average precision|平均精确率|评估|常见算法按预测得分从高到低扫描样本，用每一步召回率的增量为精确率加权求和。|AP|不同评测工具可能采用不同的插值规则。
+macro average|宏平均|评估|对每个类别分别计算指标，再对各类结果做等权平均。|macro averaging;macro-average;macro-averaged|macro-F1 → 先计算每个类别的 F1，再取均值。
+micro average|微平均|评估|先汇总各类别的真正例、假正例和假负例数量，再计算整体指标。|micro averaging;micro-average;micro-averaged|样本较多的类别通常对结果影响更大。
+calibration|概率校准|评估|衡量或调整预测概率与实际发生频率之间的一致性。|probability calibration;calibrated|若校准良好，在预测概率约为 80% 的样本中，事件应约有八成实际发生。
+residual|残差|评估|观测值减去模型拟合值，表示模型尚未解释的部分。|residuals|真实值为 8，拟合值为 5，残差为 3。
+mean squared error|均方误差|评估|先将各预测误差平方，再取平均，因此大误差会受到更重的惩罚。|MSE;mean square error;mean-squared error|若误差为 −1 和 3，MSE 为 5。
+root mean squared error|均方根误差|评估|均方误差的平方根，与预测目标使用相同的单位。|RMSE;root mean square error;root-mean-square error|
+mean absolute error|平均绝对误差|评估|对每个预测误差取绝对值再求平均，表示预测通常偏离真实值多少。|MAE|若误差为 −1 和 3，MAE 为 2。
+coefficient of determination|决定系数|评估|常用定义为 1 减去残差平方和与总离差平方和的比值，衡量模型相对直接预测观测均值改善了多少。|R-squared;R squared;R²;R2 score|若模型还不如预测均值，R² 可以为负。
+class imbalance|类别不平衡|评估|各类别的样本数量相差悬殊，导致总体指标容易掩盖稀有类别上的错误。|imbalanced classes;class imbalance problem|可结合少数类的精确率和召回率查看表现。

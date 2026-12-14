@@ -1,0 +1,144 @@
+natural language processing|自然语言处理|自然语言处理|让计算机分析、理解和生成日常语言的研究领域。|NLP|机器翻译、信息抽取和对话生成都属于这个领域。
+natural language understanding|自然语言理解|自然语言处理|从语言中识别含义、关系或说话者的意图。|NLU|例如识别“帮我订明早的票”中的任务和时间。
+natural language generation|自然语言生成|自然语言处理|根据数据、指令或上下文组织并生成自然语言。|NLG|例如把一张气温表写成天气简报。
+corpus|语料库|自然语言处理|为研究、训练或评估而收集的一批语言材料。|corpora;corpuses|parallel corpus → 平行语料库
+utterance|话语|自然语言处理|一次具体的语言表达，可以短到只有一个词。|utterances|对话中一轮发言可能包含好几个句子。
+token|词元|自然语言处理|分词器切出的一个处理单位，可以是一个字、词、词的一部分，甚至单个字节。|tokens|文本长度常按词元数计算，不能直接等同于字数。
+tokenization|分词|自然语言处理|按指定规则把文本切成词元，供模型编码和处理。|tokenisation;tokenize;tokenise;tokenizing;tokenized|不同分词器切分同一段文本，得到的长度可能不同。
+tokenizer|分词器|自然语言处理|按分词规则和词表把文本转换成词元编号，也常提供反向解码功能。|tokenizers;tokeniser;tokenisers|
+vocabulary|词表|自然语言处理|分词器可用的全部词元及其编号。|vocab;vocabularies|vocabulary size → 词表大小
+subword|子词|自然语言处理|由分词器从词中切出的较小单位，可在多个词之间复用。|subwords;sub-word;sub-words|例如把 playing 切成 play 和 ing。
+byte pair encoding|字节对编码|自然语言处理|训练分词器时，反复把语料中最常一起出现的相邻符号对合成新符号。|BPE;byte-pair encoding|初始符号可以是字节，也可以是字符。
+WordPiece|WordPiece 子词切分|自然语言处理|经典实现从词首开始，每步优先匹配词表中能接上的最长片段。||BERT 的英文词表常用 ## 标记词内的后续片段。
+SentencePiece|SentencePiece 分词工具|自然语言处理|可直接从原始句子学习子词词表的工具，支持 BPE 和 Unigram 等算法。||常用 ▁ 标记原文中的空格。
+out-of-vocabulary|词表外的|自然语言处理|指某个词或符号没有对应的独立词表项。|OOV;out of vocabulary|一个生词仍可能拆成模型认识的多个子词。
+special token|特殊词元|自然语言处理|为分隔文本、标记角色或控制生成等用途保留的词元。|special tokens|例如序列结束标记 EOS。
+end-of-sequence token|序列结束标记|自然语言处理|用来表示序列结束的特殊词元，生成到它时通常停止解码。|EOS;EOS token;end of sequence token;end-of-sequence|
+beginning-of-sequence token|序列起始标记|自然语言处理|在序列开头标记起点的特殊词元，可用于启动生成。|BOS;BOS token;beginning of sequence token|
+sequence padding|序列填充|自然语言处理|给较短的序列补上占位符，方便把不同长度的样本组成规整的批次。|padding token;pad token|要避免把填充位置算入有效内容或训练目标。
+n-gram|连续的 n 个语言单位|自然语言处理|从序列中连续取出的 n 个单位，可以按字、词或词元计算。|n-grams;ngram;ngrams|“机器 学习 模型”的两个二元组是“机器 学习”和“学习 模型”。
+bag of words|词袋模型|自然语言处理|用出现过哪些词、各出现几次等信息表示文本，忽略词序。|BoW;bag-of-words;bag-of-words model|“猫追狗”和“狗追猫”的词袋相同。
+part-of-speech tagging|词性标注|自然语言处理|根据上下文给每个词标出名词、动词等语法类别。|POS tagging;part of speech tagging|
+named entity recognition|命名实体识别|自然语言处理|找出文本中的实体片段，并标明人名、地名、机构名等类别。|NER;named-entity recognition|
+coreference resolution|共指消解|自然语言处理|判断文中哪些说法指向同一对象。|co-reference resolution|“小李进门后，他放下了包”中，“他”指小李。
+span|文本片段|自然语言处理|原文中由起止位置圈定的一段连续文本。|spans;text span;text spans|answer span → 答案所在的原文片段
+sequence labeling|序列标注|自然语言处理|按顺序给输入序列中的每个位置分配标签。|sequence labelling;sequence tagging|词性标注是典型任务。
+natural language inference|自然语言推断|自然语言处理|给定前提和假设，判断前提能否推出假设、是否与之矛盾，或信息不足。|NLI|这里的 inference 特指文本间的推断关系。
+entailment|蕴含|自然语言处理|如果前提成立，假设也必然成立，两者就构成蕴含关系。|textual entailment|“有三只猫”蕴含“有动物”，反过来不成立。
+machine translation|机器翻译|自然语言处理|自动把源语言文本转换成表达相同意思的目标语言文本。|MT|neural machine translation → 神经机器翻译
+summarization|自动摘要|自然语言处理|从原文提取或重新组织关键信息，生成更短的文本。|summarisation;text summarization|extractive → 抽取式，abstractive → 生成式
+BLEU|双语评估替代指标|自然语言处理|比较候选译文与参考译文的多种长度片段，按匹配精确率打分，并惩罚过短的译文。|bilingual evaluation understudy|常汇总整个测试集计算，分数受分词方式影响。
+ROUGE|摘要重合度指标|自然语言处理|一组比较生成文本和参考文本重合程度的指标，可以报告召回率、精确率或 F1。||ROUGE-L 使用最长公共子序列，匹配的词不必连续。
+embedding|嵌入向量|自然语言处理|用一串可学习或由模型算出的数表示对象，让模型能在向量空间里处理它。|embeddings;嵌入;嵌入表示|word embedding → 词嵌入，sentence embedding → 句向量
+contextual embedding|上下文相关嵌入|自然语言处理|模型结合周围内容为某个词元计算出的向量。同一个词在不同句子里可以得到不同表示。|contextual embeddings;contextualized embedding;contextualized embeddings|例如 bank 在河岸和银行两个语境中的表示不同。
+sequence-to-sequence|序列到序列|自然语言处理|把一个序列转换为另一个序列，输入输出长度可以不同。|seq2seq;sequence to sequence|例如把英文句子翻译成中文句子。
+Transformer|Transformer 架构|Transformer|以注意力机制在不同位置间交换信息，通常再用前馈网络逐位置加工表示的神经网络架构。|Transformers|Transformer block → Transformer 模块
+encoder|编码器|Transformer|把输入序列转换为包含上下文信息的一组表示，供分类、生成等任务使用。|encoders|encoder-only model → 纯编码器模型
+decoder|解码器|Transformer|根据已有表示预测输出的网络模块。生成文本时通常逐步预测后续词元。|decoders|decoder-only model → 纯解码器模型
+encoder-decoder|编码器与解码器架构|Transformer|编码器先表示输入，解码器再参考这些表示生成输出序列。|encoder–decoder;encoder decoder;encoder-decoder architecture|例如翻译时编码器读原文，解码器写译文。
+attention|注意力机制|Transformer|按当前位置的需求给各处信息分配权重，再按权重汇总内容。|注意力;attention mechanism;attention mechanisms|attention weights → 注意力权重
+query|查询向量|Transformer|注意力机制中表示当前位置需要什么信息的向量，用来与各个键计算匹配分数。|queries;query vector;query vectors|通常写作 Q。
+key|键向量|Transformer|注意力机制中用来与查询向量匹配的向量，决定相应位置能分到多少权重。|keys;key vector;key vectors|通常写作 K。
+value vector|值向量|Transformer|注意力机制中实际参与加权求和的内容向量，权重来自查询和键的匹配。|value vectors;value;values|通常写作 V。
+scaled dot-product attention|缩放点积注意力|Transformer|将查询与键的点积除以键维度的平方根，再用 softmax 得到对值向量的权重。|SDPA;scaled dot product attention|缩放有助于避免维度增大时分数差距过大。
+self-attention|自注意力|Transformer|查询、键和值都来自同一序列，使各位置可以从序列内部汇集相关信息。|自注意力机制;self attention;self-attention mechanism|
+cross-attention|交叉注意力|Transformer|查询来自一组表示，键和值来自另一组表示，用来从另一侧读取信息。|cross attention|例如译文中的当前位置读取原文信息。
+attention head|注意力头|Transformer|一组独立计算注意力权重并汇总信息的单元。多个头可以并行关注不同关系。|attention heads|head dimension → 每个头的向量维度
+multi-head attention|多头注意力|Transformer|并行计算多组注意力，把各个头的输出拼接后再做线性变换。|MHA;multihead attention;multi head attention|
+multi-query attention|多查询注意力|Transformer|多个查询头共用一组键和值，减少生成时需要缓存和读取的数据。|MQA;multi query attention|
+grouped-query attention|分组查询注意力|Transformer|把查询头分组，每组共享一组键和值，在缓存大小和表示能力之间折中。|GQA;grouped query attention|例如 32 个查询头分为 8 组，只缓存 8 组键和值。
+attention mask|注意力掩码|Transformer|规定每个查询位置可以读取哪些位置，常用来屏蔽填充或未来信息。|attention masks|padding mask → 填充掩码
+causal mask|因果掩码|Transformer|阻止当前位置读取后续词元，使模型训练时也只能用已知前缀做预测。|causal masks;causal masking|从左到右生成时，通常允许看当前位置及其左侧。
+bidirectional attention|双向注意力|Transformer|每个位置都可以读取左右两侧的上下文。|bidirectional self-attention|适合根据整句话判断其中某个词的含义。
+sliding window attention|滑动窗口注意力|Transformer|每个位置只关注随它移动的局部范围，减少长序列的计算和存储开销。|sliding-window attention;windowed attention|
+sparse attention|稀疏注意力|Transformer|只为选定的位置对计算注意力，以减少需要处理的连接数。||例如每个词只读取邻近位置和少数全局位置。
+FlashAttention|高效注意力算法|Transformer|将注意力计算分块，在片上存储中逐块更新结果，避免把完整的注意力矩阵写回显存。|Flash Attention|保留标准注意力的计算目标，浮点舍入可能有差异。
+positional encoding|位置编码|Transformer|将顺序或相对位置的信息引入模型，使它能区分同一批词元的不同排列。|positional encodings;position encoding;position encodings|sinusoidal positional encoding → 正弦位置编码
+position embedding|位置嵌入|Transformer|为位置分配向量，常与词元向量相加，给输入标明顺序。|positional embedding;position embeddings;positional embeddings|
+rotary position embedding|旋转位置嵌入|Transformer|按位置旋转查询和键向量中的成对分量，让两者的点积反映相对位置。|RoPE;rotary positional embedding;rotary position embeddings;rotary positional embeddings|
+relative position bias|相对位置偏置|Transformer|根据两个位置之间的相对距离，给注意力分数加上一个偏置量。|relative positional bias|
+mixture of experts|混合专家模型|Transformer|由路由模块给不同专家网络分配权重，再组合其输出。稀疏版本每次只启用少数专家。|MoE;mixture-of-experts;mixture of experts model|总参数量和每个词元激活的参数量可能相差很大。
+router|路由器|Transformer|在混合专家模型中，根据输入为各专家打分，决定把当前词元交给哪些专家。|routers;routing network|expert routing → 专家路由
+expert|专家网络|Transformer|混合专家模型中可被单独选用的子网络，常由前馈网络实现。|experts;expert network;expert networks|专家并不一定对应一个人能命名的知识领域。
+load balancing loss|负载均衡损失|Transformer|训练时加入的辅助损失，用来减少路由器把大量词元集中给少数专家的现象。|load-balancing loss|
+language model|语言模型|语言模型|学习语言序列的概率规律，用上下文估计某个词元或一段文字出现的可能性。|LM;language models;LMs|language modeling → 语言建模
+large language model|大语言模型|语言模型|在大规模语料上训练、能处理多种语言任务的大型神经网络。|LLM;LLMs;大模型;大型语言模型;large language models;large-scale language model|参数量没有统一的划分门槛。
+foundation model|基础模型|语言模型|用广泛数据训练、可进一步适配多种下游任务的模型。|foundation models|也可以处理图像、音频等模态。
+base model|基座模型|语言模型|作为后续微调或对齐起点的模型。在大语言模型语境中常指只完成预训练的版本。|base models|base model 与 instruction-tuned model 常用来区分训练阶段。
+autoregressive|自回归的|语言模型|按顺序生成内容，每一步都以之前的结果为条件预测下一个单位。|auto-regressive;autoregressively;autoregression;autoregressive model;autoregressive models;自回归;自回归模型|autoregressive decoding → 自回归解码。例如先生成“我”，再根据“我”预测“喜欢”。
+non-autoregressive|非自回归的|语言模型|生成时不要求每个位置依次依赖所有先前输出，因此多个位置可以并行预测。|nonautoregressive;非自回归;non-autoregressive model|
+causal language modeling|因果语言建模|语言模型|用已有前缀预测后续词元的训练任务。这里的因果指信息可见的方向。|CLM;causal language modelling;causal language model;causal language models|
+next-token prediction|下一词元预测|语言模型|给定到当前位置为止的内容，预测紧接着出现的词元。|next token prediction;NTP|训练时可以在一段文字的多个位置同时计算预测损失。
+masked language modeling|掩码语言建模|语言模型|训练时选取部分词元并遮盖或替换其中一些，再让模型利用上下文还原原词元。|MLM;masked language modelling;masked language model;masked language models|BERT 的经典预训练任务之一。
+BERT|双向 Transformer 编码器表示模型|语言模型|通过掩码语言建模等任务预训练的编码器，能结合左右两侧内容表示每个位置。|bidirectional encoder representations from transformers|
+GPT|生成式预训练 Transformer|语言模型|一类以自回归方式预训练的 Transformer 模型，按已知前缀逐步生成后续内容。|generative pre-trained transformer;generative pretrained transformer|
+pretraining|预训练|语言模型|先用大量数据学习可复用的表示或能力，为后续任务适配提供起点。|pre-training;pretrain;pre-train;pretrained;pre-trained|pretrained weights → 预训练权重
+continued pretraining|继续预训练|语言模型|从已有模型出发，继续用预训练目标学习新的语料。|continued pre-training;continual pretraining;continual pre-training|例如让通用模型继续阅读大量医学文献。
+post-training|后训练|语言模型|预训练完成后为改善任务表现、指令遵循或偏好匹配而进行的进一步训练。|posttraining;post training|可以包括监督微调和偏好优化。
+fine-tuning|微调|语言模型|从已有模型出发，用目标任务或领域数据继续调整一部分或全部参数。|fine tuning;finetuning;fine-tune;finetune;fine-tuned;finetuned|full fine-tuning → 全参数微调
+supervised fine-tuning|监督微调|语言模型|用输入和期望输出组成的示范样本训练已有模型，使它学会产生类似回答。|SFT;supervised fine tuning;supervised finetuning|例如用问题和人工编写的答案训练问答模型。
+instruction tuning|指令微调|语言模型|用多种任务的指令和示范回答训练模型，使它学会按自然语言要求完成任务。|instruction-tuning;instruction fine-tuning;instruction-tuned|
+parameter-efficient fine-tuning|参数高效微调|语言模型|冻结大部分原模型参数，只训练一小部分现有参数或额外引入的参数。|PEFT;parameter efficient fine tuning;parameter-efficient finetuning|LoRA 是其中一种方法。
+low-rank adaptation|低秩适配|语言模型|冻结原权重，用两个较小矩阵的乘积表示权重增量，微调时只学习这些小矩阵。|LoRA;low rank adaptation|秩越小，通常需要训练的参数越少。
+QLoRA|量化低秩适配|语言模型|以冻结的低位量化模型为基础训练 LoRA 参数，降低微调时存放基础权重的显存开销。|quantized low-rank adaptation;quantized LoRA|经典做法把基础模型权重存为 4 位。
+adapter|适配器|语言模型|插入已有模型的小型可训练模块，用较少的新增参数适配具体任务。|adapters;adapter module;adapter modules|
+prompt tuning|提示微调|语言模型|冻结模型参数，训练一组连续向量作为输入端的提示。|prompt-tuning;soft prompt tuning|这些向量通常不能直接读成一段自然语言。
+teacher forcing|教师强制|语言模型|训练序列模型时，用真实的前文作为下一步输入，即使模型上一步预测错了也如此。|teacher-forcing|生成时通常只能接着模型自己写出的前文继续。
+exposure bias|暴露偏差|语言模型|训练时常看到正确前缀，生成时却要处理自己可能出错的前缀，这种差异可能使错误累积。||
+perplexity|困惑度|语言模型|把平均每个词元的负对数似然按相同底数还原到指数尺度，反映模型对真实文本有多意外。|PPL|用同一分词器和测试语料时，值越低表示越能预测原文。
+context window|上下文窗口|语言模型|一次处理或生成时，模型能纳入考虑的词元范围。|context windows;context length;context size|许多模型的输入和新生成内容共用长度预算。
+in-context learning|上下文学习|语言模型|模型根据当前提示里的示例或说明临时掌握任务做法，通常无需更新参数。|ICL;in context learning|给出几对输入输出，再让模型按相同规则处理新输入。
+zero-shot prompting|零样本提示|语言模型|只给出指令和待处理内容，直接让模型作答，不在提示里示范如何解题。|zero shot prompting;zero-shot prompt|零样本提示仍可包含详细的操作说明。
+few-shot prompting|少样本提示|语言模型|在提示中放入少量示例，让模型照着示例中的规律处理新输入。|few shot prompting;few-shot prompt|例如先给两条带情感标签的评论，再让模型给第三条打标签。
+prompt|提示词|语言模型|提供给模型、用于引导本次生成的输入内容，可包含任务描述、上下文和示例。|prompts;prompting|system prompt → 系统提示词
+prompt engineering|提示工程|语言模型|通过设计和测试指令、上下文与示例，改善模型完成任务的表现。|prompt design|
+chain of thought|思维链|语言模型|把从问题到答案之间的多个推理步骤写成文本，供后续生成参考。|CoT;chain-of-thought;chain-of-thought prompting;CoT prompting|写出的步骤可能有误，也未必忠实反映内部计算。
+self-consistency|自洽性|推理|在思维链解码中，对同一道题采样多条推理路径，再按最终答案的一致程度做选择。|self consistency;self-consistency decoding|例如采样 10 次，选出现次数最多的答案。
+reasoning|推理|推理|利用已知条件进行推导、比较或判断，从中得到结论。||inference 常指运行模型，reasoning 更强调解题和推导。
+inference|模型推理|推理|使用训练好的模型处理新输入并产生预测或生成结果。|推理;model inference;inference time;inference-time|inference latency → 推理延迟
+test-time compute|测试时计算量|推理|模型在处理测试问题时使用的计算资源，例如生成更长的推导或尝试多个候选解。|inference-time compute;test time compute|test-time scaling → 增加测试时计算投入以改善表现
+decoding|解码|推理|生成时按照一定规则，从模型预测的分布中选出词元，逐步构成输出序列。|decoding strategy;decoding strategies|分词器语境下，decode 也指把词元编号还原成文本。
+greedy decoding|贪心解码|推理|每一步都选当前概率最大的词元。|greedy search;greedy sampling|每步都选最可能的词，整句概率未必最大。
+beam search|束搜索|推理|每步扩展多个候选前缀，再只保留得分靠前的一小批，直到满足停止条件。|beam-search|beam width → 束宽，即保留的候选数量
+sampling|采样|推理|根据模型给出的概率分布随机选取下一个词元。|token sampling;random sampling|同一个提示可以得到不同续写。
+temperature|温度|推理|在计算 softmax 前用正数温度除以各项得分。温度越低，概率越集中在高分项上。|sampling temperature|不少接口把温度 0 作为贪心解码的约定。
+top-k sampling|前 k 项采样|推理|只保留概率最高的 k 个词元，重新归一化后从中采样。|top k sampling;top-k decoding|k 为 1 时通常等同于贪心解码。
+nucleus sampling|核采样|推理|将词元按概率从高到低排列，取累计概率达到 p 的最短前缀，在其中重新归一化并采样。|top-p sampling;top p sampling;top-p;top_p|同一个 p 在不同位置可能保留不同数量的词元。
+repetition penalty|重复惩罚|推理|调整生成得分，降低已出现词元被再次选中的倾向。|repetition penalties|惩罚过强也可能影响人名或术语的正常复现。
+stop sequence|停止序列|推理|用来结束生成的一段指定文本或词元序列，解码器匹配到它后停止。|stop sequences;stop string;stop strings|
+key-value cache|键值缓存|推理|保存注意力层为已有词元算出的键和值，生成下一词元时直接复用。|KV cache;KV-cache;KV caches;key value cache;key/value cache;KV caching;KV缓存;KV 缓存|上下文越长，标准全注意力所需的缓存通常越大。
+prefill|预填充|推理|生成前先处理输入提示，建立已有词元的键值缓存，并算出首个输出词元的分布。|pre-fill;prefill phase;prefilling|长提示通常会增加等待首个词元的时间。
+decode phase|逐词元生成阶段|推理|处理完提示后，模型重复读取缓存、计算下一步分布并更新缓存。|decode stage;decoding phase|与一次处理整段提示的 prefill 阶段相对应。
+speculative decoding|推测解码|推理|先快速提出多个候选词元，再由目标模型并行验证，尽量一次推进多个位置。|speculative sampling|标准采样算法通过接受与校正步骤保持目标分布。
+draft model|草稿模型|推理|在推测解码中先提出候选续写、再交给目标模型验证的模型，通常更小或更快。|draft models|
+prefix caching|前缀缓存|推理|不同请求共享相同的开头时，复用这部分已算好的键和值。|prefix cache;prompt caching|例如多轮请求都使用同一段很长的系统说明。
+continuous batching|连续批处理|推理|服务端在生成过程中动态替换已完成的请求，让新请求及时加入当前批次。|continuous batch processing|短回答完成后，无需等整批长回答结束。
+time to first token|首词元延迟|推理|从发出请求到收到首个输出词元的时间。测量起点不同，可能包含网络和排队时间。|TTFT;time-to-first-token|
+time per output token|每个输出词元耗时|推理|通常指收到首个词元后，平均每多生成一个词元要等多久。|TPOT;time-per-output-token|常用毫秒每词元表示。
+alignment|对齐|对齐|通过训练或其他约束，让模型的行为更符合预定目标、用户意图或人类偏好。|AI alignment;model alignment;aligned|在多模态学习中也可指让图文等不同表示相互对应。
+grounding|语义落地|对齐|把语言表达与可核实的证据、感知对象或环境状态联系起来，使其有明确依据或指代。|grounded;groundedness;信息锚定|例如让回答中的每个关键事实都能在给定文档中找到依据。
+hallucination|幻觉|对齐|模型生成了看似可信、却与事实或给定材料不符，或缺少所需依据的内容。|hallucinations;hallucinate;hallucinated;hallucinating|例如生成一条格式完整却不存在的文献引用。
+faithfulness|忠实性|对齐|生成内容在多大程度上得到指定来源的支持。|faithful|评估摘要时，通常看它有没有曲解或擅自补充原文。
+factuality|事实性|对齐|生成内容与可核实的现实事实相符的程度。|factual correctness;factual accuracy|原文本身有错时，忠实复述也可能与事实不符。
+instruction following|指令遵循|对齐|模型按要求完成任务并满足内容、格式、长度等约束的能力。|instruction-following|例如用户要求只输出三条，模型是否严格照做。
+preference learning|偏好学习|对齐|利用比较、排序或评分等信号学习哪些输出更受偏好。||pairwise preference → 成对偏好
+preference pair|偏好对|对齐|在同一输入下，一个更受偏好的回答和一个相对不受偏好的回答组成的训练样本。|preference pairs|chosen response → 优选回答，rejected response → 相对较差的回答
+reinforcement learning from human feedback|基于人类反馈的强化学习|对齐|利用人类反馈构造奖励信号，再通过强化学习调整模型行为。|RLHF;reinforcement learning with human feedback|经典流程先用人类偏好训练奖励模型，再据此优化生成策略。
+reinforcement learning from AI feedback|基于 AI 反馈的强化学习|对齐|用 AI 给出的评分或偏好比较等反馈构造奖励，指导强化学习。|RLAIF;reinforcement learning from artificial intelligence feedback|反馈模型的偏差也可能传给受训模型。
+direct preference optimization|直接偏好优化|对齐|比较当前模型与参考模型对一对回答的相对偏好，直接训练当前模型更倾向优选回答。|DPO;direct preference optimisation|标准 DPO 不需要单独训练显式奖励模型。
+reward model|奖励模型|对齐|学习为给定输入下的候选回答打分，为训练或选择回答提供信号。|reward models;RM;reward modeling|分数反映模型学到的评价标准，可能与真实质量有差距。
+process reward model|过程奖励模型|对齐|对推理过程中的中间步骤给出评价，可用于定位错误或筛选推理路径。|PRM;process reward models;process supervision model|
+outcome reward model|结果奖励模型|对齐|根据整次作答的最终结果给出评价，通常不逐步标出推理在哪一步出错。|ORM;outcome reward models|
+reference model|参考模型|对齐|在偏好优化中作为比较基准的模型，通常固定参数，用来衡量更新后的模型偏离了多少。|reference models;reference policy|
+reward hacking|奖励投机|对齐|模型找到提高奖励分数的捷径，却没有真正改善预期行为。|reward hack;奖励黑客|例如评分器偏爱长答案，模型便反复赘述。
+sycophancy|迎合倾向|对齐|模型为附和用户的立场或暗示而牺牲判断的准确性。|sycophantic|例如用户质疑正确答案后，模型未经核实就改口。
+over-refusal|过度拒答|对齐|模型把本可正常回答的请求误判为需要拒绝的请求。|overrefusal;over refusal;over-refusals|
+token ID|词元编号|自然语言处理|分词器为每个词表项分配的整数标识，用来查找对应的嵌入向量。|token IDs;token identifier|编号接近的两个词元，含义未必接近。
+masked token|被遮盖的词元|自然语言处理|原文中暂时被隐去、需要模型根据上下文还原的词元。|masked tokens|例如让模型补出“太阳从［空缺］边升起”中缺的字。
+language modeling head|语言模型输出头|语言模型|把隐藏状态映射为词表中各个候选词元的得分，供下一步预测使用。|LM head;LM heads;language model head;language modelling head|
+weight tying|权重绑定|语言模型|让模型中不同位置共用同一组可训练参数，更新时这些位置会一起变化。|tied weights|常见做法是让输入词嵌入和输出头共享权重。
+chat template|对话模板|语言模型|把带有角色标签的多轮消息排成模型训练时使用的序列格式。|chat templates|同一段对话用不同模板编码，模型接收到的词元可能不同。
+context extension|上下文扩展|语言模型|通过调整位置编码、继续训练等方法，让模型能处理比原先更长的文本。|context window extension;context length extension|能接收更多词元，不等于能可靠利用每个位置的信息。
+lost in the middle|中间信息遗漏现象|语言模型|长上下文中，模型有时更容易用好开头和结尾的信息，却漏掉放在中间的同一条线索。|lost-in-the-middle|可通过改变关键证据的位置来测试。
+length penalty|长度惩罚项|推理|在比较候选序列时，按长度调整得分，改变解码对长短答案的偏好。||具体是鼓励长答案还是短答案，取决于评分公式。
+best-of-N sampling|多次采样择优|推理|对同一个输入独立生成多个候选，再按评分选出最好的一个。|best-of-N;best of N;best of N sampling|评分可以来自奖励模型或可验证的任务结果。

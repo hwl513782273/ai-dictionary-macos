@@ -1,0 +1,42 @@
+autoregressive|autoregressive decoding|non-autoregressive|causal attention|next-token prediction
+autoregressive decoding|beam search|greedy decoding|nucleus sampling|temperature
+attention|self-attention|cross-attention|multi-head attention|Transformer
+attention|query|key|value vector|attention weight
+Transformer|positional encoding|rotary position embedding|feedforward network
+causal attention|masked self-attention|attention mask|causal mask
+multi-head attention|multi-query attention|grouped-query attention|key-value cache
+token|tokenizer|tokenization|byte pair encoding|vocabulary
+embedding|word embedding|sentence embedding|contextual embedding|representation
+large language model|language model|pretraining|fine-tuning|in-context learning
+fine-tuning|low-rank adaptation|parameter-efficient fine-tuning|QLoRA
+prompt|prompt engineering|chain of thought|few-shot prompting
+grounding|hallucination|faithfulness|factuality|retrieval-augmented generation
+alignment|reinforcement learning from human feedback|direct preference optimization|reward model
+logits|softmax|temperature|cross-entropy|sigmoid
+inference|reasoning|test-time compute|speculative decoding
+key-value cache|prefill|decode phase|latency|throughput
+diffusion language model|masked diffusion model|remasking|iterative refinement|non-autoregressive decoding
+retrieval-augmented generation|retriever|chunk|reranking|hybrid search
+dense retrieval|sparse retrieval|BM25|hybrid search
+retriever|bi-encoder|cross-encoder|hard negative
+agent|planning|tool calling|ReAct|memory
+planning|replanning|plan repair|long-horizon
+reinforcement learning|policy|reward|return|value function
+rollout|trajectory|episode|horizon|credit assignment
+proximal policy optimization|group relative policy optimization|advantage|policy gradient
+deep learning|machine learning|neural network|backpropagation
+gradient descent|stochastic gradient descent|learning rate|momentum|Adam
+Adam|AdamW|weight decay|regularization
+kernel|convolution|support vector machine
+normalization|standardization|batch normalization|layer normalization
+ablation|baseline|benchmark|oracle|sensitivity analysis
+training set|validation set|test set|cross-validation|data leakage
+accuracy|precision|recall|F1 score|confusion matrix
+bias|variance|overfitting|underfitting|bias-variance tradeoff
+confidence interval|p-value|statistical significance|effect size
+policy|action|state|observation|environment
+diffusion|diffusion model|denoising|noise schedule
+contrastive language-image pretraining|vision Transformer|vision-language model|contrastive learning
+attention score|attention weight|softmax|attention mask
+gated linear unit|SwiGLU|activation function
+negative log-likelihood|binary cross-entropy|cross-entropy|loss

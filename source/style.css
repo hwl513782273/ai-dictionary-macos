@@ -1,0 +1,63 @@
+@charset "UTF-8";
+:root { color-scheme: light dark; }
+.sense {
+  font: 400 1em/1.46 -apple-system, "PingFang SC", sans-serif;
+  margin: .12em .25em .55em .55em;
+  overflow-wrap: anywhere;
+}
+.sense + .sense { margin-top: .62em }
+h1 {
+  font: bold 1.25em/1.22 Georgia, "Times New Roman", serif;
+  margin: .05em 0 .21em;
+  letter-spacing: -.012em;
+}
+h1 small {
+  font: 450 .76em/1.25 -apple-system, "PingFang SC", sans-serif;
+  letter-spacing: normal;
+  opacity: .61;
+}
+h1 .short { white-space: nowrap }
+p { margin: .16em 0 }
+.definition { padding-left: 1.08em; margin-top: .23em }
+.zh {
+  font: 600 1.075em/1.35 "Songti SC", "STSong", serif;
+  padding-left: 1.24em;
+  position: relative;
+}
+.num, .tag {
+  font: 400 .92em/1.35 -apple-system, "PingFang SC", sans-serif;
+  opacity: .64;
+}
+.num { position: absolute; left: 0; top: .15em; font-family: "Hiragino Sans", "PingFang SC", sans-serif }
+.tag { margin-right: .12em }
+.meaning {
+  font-size: .955em;
+  line-height: 1.48;
+  margin: .11em 0 .2em 1.4em;
+  opacity: .68;
+  text-wrap: pretty;
+}
+.note {
+  position: relative;
+  margin: .36em 0 .22em 1.42em;
+  padding-left: 1.06em;
+  font: 400 .94em/1.45 -apple-system, "PingFang SC", sans-serif;
+  opacity: .61;
+  text-wrap: pretty;
+}
+.cue {
+  position: absolute;
+  top: .06em;
+  left: 0;
+  width: .66em;
+  text-align: center;
+  font: 400 1.12em/1.31 "Apple Symbols", "Arial Unicode MS", sans-serif;
+}
+.pair { opacity: 1; break-inside: avoid }
+.pair .cue, .phrase { opacity: .63 }
+.phrase { font: bold 1.06em/1.36 Georgia, "Times New Roman", serif }
+.translation { display: block; margin-top: .1em; font: 500 1.06em/1.4 "Songti SC", "STSong", serif; opacity: .91 }
+.links, .source { font-size: .85em; opacity: .61; margin: .48em 0 .2em 1.58em }
+a { color: inherit; text-decoration: underline; text-underline-offset: .14em }
+
+.clause { display: inline-block; max-width: 100%; vertical-align: top }

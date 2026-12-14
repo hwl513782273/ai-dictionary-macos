@@ -1,0 +1,60 @@
+reinforcement learning|强化学习|强化学习|智能体与环境交互，根据收到的奖励学习如何行动，目标通常是最大化期望累积回报。|RL|一次行动的好处可能要等很多步才显现。
+agent|智能体|智能体|接收观察、选择动作并根据反馈继续行动的系统。|agents;AI agent;AI agents;intelligent agent;智能代理|能查日历、发现冲突再改约的助手就是一个例子。
+agentic|具备自主行动能力的|智能体|形容系统能围绕目标自行决定下一步，例如调用工具、检查结果和调整计划。|agentic AI|agentic workflow → 由智能体参与决策的工作流程
+environment|环境|强化学习|与智能体交互的外部系统。它接收动作，更新状态并返回观察或奖励。|environments|在网页操作任务中，浏览器和网站可构成环境。
+state|状态|强化学习|描述环境当前情况的信息。在马尔可夫决策过程中，给定当前状态和动作就能确定下一步的条件分布。|states|棋盘局面可以构成状态的一部分。
+observation|观测|强化学习|智能体此刻实际能获得的信息，可能只揭示环境状态的一部分。|observations;观察值|机器人只看到前方画面，身后物体的位置仍属于环境状态。
+action|动作|强化学习|智能体在某一步作出的选择，可离散也可连续。|actions|选择一个按钮是离散动作，指定移动距离可以是连续动作。
+action space|动作空间|强化学习|任务中允许智能体选择的全部动作构成的集合。|action spaces|
+policy|策略|强化学习|根据当前状态、观察或交互历史决定如何行动的规则。可以直接给出动作，也可以给出动作概率。|policies;策略函数|在语言模型强化学习中，策略通常给出下一个词元的概率分布。
+reward|奖励|强化学习|环境或评分器给出的反馈信号，用来评价当前行为或结果。|rewards;reward signal|完成任务时给 1 分，其余步骤给 0 分，是一种稀疏奖励。
+return|回报|强化学习|从某个时刻开始向后累计的奖励，常按时间距离乘以折扣。|returns;discounted return;累计回报;折扣回报|两步奖励为 1 和 2，折扣因子为 0.9，回报为 2.8。
+discount factor|折扣因子|强化学习|控制未来奖励在当前回报中的权重。每晚一步，权重通常再乘一次这个系数。|discount rate;折扣系数|
+episode|回合|强化学习|从初始状态出发，直到终止或达到步数上限的一段交互。|episodes;一回合|一盘完整的棋通常算一个回合。
+trajectory|轨迹|强化学习|按时间顺序记录的一串状态、动作和奖励，也可指某次实际执行的完整路径。|trajectories|同一个策略可以采样出许多条不同轨迹。
+rollout|采样展开|强化学习|让策略从某个起点连续行动，生成一段轨迹，供评估、搜索或训练使用。|rollouts;roll-out;轨迹采样|对一道题采样 8 个完整回答，可得到 8 条 rollout。
+horizon|决策时域|强化学习|做决策时纳入考虑的未来步数或时间范围。|horizons;planning horizon|long-horizon task → 需要跨多步考虑后果的任务
+long-horizon|长程的|智能体|需要跨许多次决策维持目标和约束，早期动作的后果可能很晚才出现。|long horizon;long-horizon task;long-horizon tasks;长时程|例如更改第一步的预订后，后续多天的日程都可能受影响。
+Markov decision process|马尔可夫决策过程|强化学习|用状态、动作、转移规律和奖励描述序贯决策。下一步的分布由当前状态和动作决定。|MDP;MDPs;Markov decision processes|
+partially observable Markov decision process|部分可观测马尔可夫决策过程|强化学习|智能体只能看到与真实状态有关的观测，需要借助历史信息推断当前处境。|POMDP;POMDPs|
+value function|价值函数|强化学习|衡量从给定状态出发、按某个策略继续行动时的期望回报。|state value function;state-value function;value functions;状态价值函数|通常写作 V(s)。
+action-value function|动作价值函数|强化学习|从给定状态先执行指定动作，再按某个策略行动时的期望回报。|Q-function;Q function;Q-value;Q-values;动作价值|通常写作 Q(s, a)。
+advantage|优势值|强化学习|某个动作的期望回报，比同一状态下遵循当前策略的平均水平高多少。|advantage function;advantages;优势函数|A(s, a) = Q(s, a) − V(s)。
+Bellman equation|贝尔曼方程|强化学习|把当前价值写成即时奖励与折扣后的下一状态价值之和的期望。|Bellman equations|
+temporal difference learning|时序差分学习|强化学习|用当步奖励和下一状态的价值估计来更新当前估计，无需等整回合结束。|TD learning;temporal-difference learning;时间差分学习|
+Q-learning|Q 学习|强化学习|用当前奖励加上下一状态中最大的折扣动作价值构造学习目标，逐步逼近最优动作价值。|Q learning;Q学习|
+deep Q-network|深度 Q 网络|强化学习|用神经网络近似动作价值的 Q 学习方法，通常配合经验回放和目标网络稳定训练。|DQN;deep Q network;深度Q网络|
+experience replay|经验回放|强化学习|存下过去的交互，再抽取其中的样本做更新，让一次交互可以被多次利用。|经验重放|replay buffer → 存放交互样本的回放缓冲区
+policy gradient|策略梯度|强化学习|期望回报对策略参数的梯度，用它调整策略，使带来较高回报的选择更可能发生。|policy gradients;policy gradient method|
+actor-critic|行动者与评论家|强化学习|行动者负责选择动作，评论家估计价值，为策略更新提供学习信号。|actor critic;演员评论家;行动者-评论家|actor → 策略模型，critic → 价值估计模型
+proximal policy optimization|近端策略优化|强化学习|更新策略时，比较同一动作在新旧策略下的概率。常用的裁剪版本限制模型从过大改动中获得的额外收益。|PPO|裁剪目标并不能保证所有动作的概率比都落在区间内。
+group relative policy optimization|群体相对策略优化|强化学习|对同一问题采样多条回答，用组内奖励的相对高低估计优势，通常无需单独训练价值网络。|GRPO;组相对策略优化|若组内每条回答分数相同，组内比较就提供不了优劣信号。
+generalized advantage estimation|广义优势估计|强化学习|把不同时间跨度的时序差分残差按衰减权重相加，平衡优势估计的偏差与方差。|GAE|
+on-policy|同策略|强化学习|用当前要评估或改进的策略产生的经验来学习。|on policy;在策略|
+off-policy|异策略|强化学习|用一个行为策略收集的数据来学习或评估另一个目标策略。|off policy;离策略|
+offline reinforcement learning|离线强化学习|强化学习|仅利用已有的交互数据集学习策略，训练期间不再向环境请求新的交互样本。|offline RL;batch reinforcement learning|
+model-based reinforcement learning|基于模型的强化学习|强化学习|借助已知或学到的环境模型预测动作后果，再进行规划或策略学习。|model-based RL;MBRL|
+model-free reinforcement learning|无模型强化学习|强化学习|直接从经验学习价值或策略，无需显式预测环境如何转移。|model-free RL|这里的 model 指环境模型，策略本身仍可用神经网络表示。
+exploration|探索|强化学习|尝试结果尚不确定的动作，获取可能改善未来决策的信息。|explore|exploration–exploitation trade-off → 探索与利用之间的权衡
+exploitation|利用|强化学习|按现有知识选择预期表现较好的动作。|exploit|若始终只用目前最好的选择，可能错过更优方案。
+credit assignment|贡献分配|强化学习|判断延迟出现的结果应归因于此前哪些动作或决策。|credit assignment problem;信用分配|最终答错时，是早期检索偏题，还是最后一步推断出错？
+reward shaping|奖励塑形|强化学习|修改或补充奖励信号，让智能体更容易学到有用行为。设计不当可能改变最优策略。|奖励塑造|
+imitation learning|模仿学习|强化学习|通过专家示范学习行为策略。|IL|behavior cloning → 行为克隆，直接用示范中的动作做监督信号
+multi-armed bandit|多臂老虎机|强化学习|反复在若干选项中选择，只观察所选项的收益，在尝试未知选项和利用已有经验之间权衡。|MAB;bandit;bandits;多臂赌博机|
+Monte Carlo tree search|蒙特卡洛树搜索|智能体|反复选择分支、扩展节点、估计结果并把价值传回上层，把计算集中到更有希望的路径。|MCTS|
+planning|规划|智能体|根据目标、约束和预期后果，选择一系列可执行的动作。|plan;plans|plan execution → 执行计划
+replanning|重新规划|智能体|新观察表明原计划失效或不再合适时，根据当前进度重新决定后续步骤。|replan;re-planning;重规划|
+plan repair|计划修复|智能体|当部分步骤不再可行时，调整受影响的步骤及其依赖，尽量保留仍然适用的部分。|planning repair|航班取消后重排接机，但保留不受影响的酒店预订。
+task decomposition|任务分解|智能体|把总体目标分成可分别执行、验证或委派的子任务。|decomposition;任务拆解|
+tool use|工具使用|智能体|模型通过外部工具获取信息、做计算或改变环境。|tool-use;tool usage|例如用计算器核验答案，或查日历确认空闲时段。
+tool calling|工具调用|智能体|模型生成工具名和参数，由运行程序执行，再把结果返回给模型。|function calling;tool call;tool calls;function call;函数调用|模型生成调用请求后，工具仍可能执行失败。
+ReAct|推理与行动交替|智能体|让模型交替分析当前情况、执行动作、读取环境反馈，再决定下一步。|reasoning and acting|例如先查资料，发现缺失日期，再发起更精确的查询。
+memory|记忆|智能体|供智能体在后续决策中复用的信息，可保存在当前上下文或外部存储中。|agent memory;memories|episodic memory → 情景记忆，保存具体经历
+working memory|工作记忆|智能体|当前任务中随时可用、不断更新的信息，例如未完成步骤和临时计算结果。|短期工作记忆|
+long-term memory|长期记忆|智能体|跨任务或会话保存、能在之后被检索和复用的信息。|long term memory;长时记忆|
+reflection|反思|智能体|根据执行反馈回顾先前决策，提出错误原因或下一次可用的改进建议。|self-reflection;自我反思|反思生成的解释仍需用实际结果核验。
+multi-agent system|多智能体系统|智能体|多个智能体在共享或关联的环境中交互，可能相互协作、竞争或协商。|multi-agent systems;multi-agent;multiagent;MAS;多智能体|
+orchestration|编排|智能体|协调多个模型、工具和步骤的执行次序、数据传递和失败处理。|agent orchestration;智能体编排|
+workflow|工作流|智能体|按规则组织的一组处理步骤，规定输入如何传递、何时分支以及何时结束。|workflows|
+verifier|验证器|智能体|检查候选答案、推理步骤或执行结果是否满足条件的程序或模型。|verifiers;校验器|运行单元测试的程序可以充当代码答案的验证器。
+world model|世界模型|智能体|对环境规律的内部表示，可用于预测动作会导致怎样的后续状态或观测。|world models|

@@ -1,0 +1,30 @@
+retrieval-augmented generation|检索增强生成|检索|先从外部资料中找出与问题相关的内容，再把它们交给生成模型，作为回答的依据。|RAG;retrieval augmented generation;检索增强式生成|例如先查课程手册，再根据相关条款回答选课问题。
+information retrieval|信息检索|检索|根据用户的查询，从大量候选资料中找出相关内容并排序。|IR;retrieval;检索|retrieve relevant passages → 检索相关段落
+retriever|检索器|检索|接收查询并返回一批候选文档或片段的模块。|retrievers|第一阶段通常优先考虑别漏掉重要证据。
+query|查询|检索|提交给搜索系统的输入，例如关键词、问题或相应的向量。|queries;search query;检索请求|query rewriting → 改写检索请求
+document|文档|检索|语料库中的一个检索单位，可以是一篇论文、一个网页或一条记录。|documents|
+passage|文本段落|检索|文档中一段相对独立的文本，经常作为检索、阅读理解或引用的单位。|passages|passage retrieval → 段落检索
+chunk|文本块|检索|为建立索引或适应上下文长度而切分出的一段内容。|chunks;chunking;文本分块;分块|相邻块保留一些重叠可以减少边界处信息断裂。
+index|索引|检索|为加快查找而预先构建的数据结构。作动词时指为数据建立索引。|indexing;indexes;indices|inverted index → 倒排索引
+inverted index|倒排索引|检索|从词项反向查找包含它的文档，避免每次查询都扫描全部文本。|inverted file|
+sparse retrieval|稀疏检索|检索|用大多数分量为零的向量表示查询和文档，常根据词项重合及其权重进行匹配。|sparse search|BM25 是常见的词项匹配方法。
+dense retrieval|稠密检索|检索|把查询和文档编码为稠密向量，按内积或其他相似度寻找相关内容。|密集检索;向量检索|即使原词不同，也可能找到语义相近的段落。
+hybrid search|混合检索|检索|结合词项匹配和向量相似度等多路结果，同时照顾精确关键词和语义相关性。|hybrid retrieval;混合搜索|
+BM25|BM25 相关性评分|检索|根据查询词的稀有程度、词频和文档长度评分。词频越高，继续重复带来的增益越小。|Okapi BM25|
+term frequency–inverse document frequency|词频与逆文档频率乘积|检索|提高在当前文档中频繁出现、但在整个集合中较少出现的词的权重。|TF-IDF;TFIDF;词频逆文档频率|
+vector database|向量数据库|检索|支持存储向量并按相似度查找近邻的数据库，常与文档标识和元数据一起使用。|vector databases;vector store;向量库|
+approximate nearest neighbor search|近似最近邻搜索|检索|允许漏掉少量真实近邻，以降低在大型向量库里搜索的时间或内存成本。|ANN search;ANNS;approximate nearest neighbor;ANN;近似近邻搜索|
+reranking|重排序|检索|对第一阶段找到的候选重新打分，把更相关的内容排到前面。|rerank;re-ranking;reranker;rerankers;重排;重排器|例如先检索 100 段，再重排选出 5 段给模型。
+bi-encoder|双编码器|检索|分别编码查询和文档，再比较两个向量。文档向量可以提前计算。|dual encoder;bi encoder;bi-encoders|
+cross-encoder|交叉编码器|检索|把查询和文档一起输入模型，使两者的词元在编码时直接交互，再输出匹配分数。|cross encoder;cross-encoders|通常只对较少的候选进行重排。
+negative sampling|负采样|检索|从大量候选里抽取部分负例用于训练，以减少逐个比较所有候选的开销。||
+hard negative|困难负样本|检索|与查询看起来很相似，实际上却不满足需求的负例。|hard negatives;难负例;难负样本|查询 2025 年的政策，检索到同名的 2023 年旧版。
+top-k|排名前 k 项|检索|按分数从高到低取前 k 个候选。检索和解码里，对候选的后续处理不同。|top k;top-k retrieval|top-5 retrieval → 取回排名前五的结果
+recall@k|前 k 项召回率|检索|所有相关项中，有多少比例出现在排名前 k 的结果里。|recall at k;R@k|有 4 篇相关文档，前 10 项含其中 3 篇，则 Recall@10 为 75%。
+precision@k|前 k 项精确率|检索|排名前 k 的结果中，真正相关的结果占多大比例。|precision at k;P@k|前 5 项中有 3 项相关，Precision@5 为 60%。
+mean reciprocal rank|平均倒数排名|检索|对每个查询取首个相关结果排名的倒数，再对查询取平均。没有命中时记为零。|MRR;平均排名倒数|首个相关项排第 4，该查询得 0.25。
+mean average precision|平均精度均值|评估|对各查询或类别的平均精确率 AP 再取平均，常用于检索和目标检测。|mAP;平均精确率均值|目标检测中还应确认用了哪些 IoU 阈值。
+normalized discounted cumulative gain|归一化折损累计增益|检索|把每个结果的相关性收益按排名折扣后累加，再除以理想排序的得分。越靠前的相关项影响越大。|NDCG;nDCG@k;归一化折损累积增益|
+multi-hop reasoning|多跳推理|检索|把分散在多处的事实串起来，利用中间结论回答原问题。|multi-hop;multihop reasoning|先查电影导演是谁，再查这位导演的出生地。
+context|上下文|语言模型|模型当前能参考的信息，可能包含提示、对话历史、检索证据和已经生成的内容。|contexts|上下文窗口限制可容纳的信息量。
+evidence|证据|论文阅读|能够支持或反驳某个判断的材料，例如实验数据、原文段落或观测记录。|supporting evidence|evidence retrieval → 证据检索

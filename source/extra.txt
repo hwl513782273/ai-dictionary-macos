@@ -1,0 +1,61 @@
+artificial intelligence|人工智能|机器学习|研究如何让计算机完成感知、学习、推理和决策等任务的领域。|AI|机器学习是实现人工智能的一类方法。
+model|模型|机器学习|用来描述数据规律或根据输入产生预测的数学或计算结构。|models|在语言模型中，已学到的规律主要保存在模型参数里。
+architecture|网络架构|深度学习|描述模型由哪些模块组成、它们如何连接，以及信息如何在其中流动。|architectures;model architecture;network architecture;模型架构|同一架构经过不同训练，可以得到不同的参数。
+representation learning|表示学习|机器学习|从数据中学习有用的特征表示，让后续分类、检索或生成更容易。|表征学习|自编码器通过重建输入来学习压缩表示。
+transfer learning|迁移学习|机器学习|把在源任务或源领域学到的知识用于新任务或新领域。|迁移|例如用自然图像上预训练的模型识别医学影像。
+multitask learning|多任务学习|机器学习|让多个任务共享一部分参数并共同训练，借助任务之间的共性学习表示。|multi-task learning;MTL|
+continual learning|持续学习|机器学习|在任务或数据不断到来的过程中持续更新模型，同时尽量保留以前的能力。|lifelong learning;终身学习|
+catastrophic forgetting|灾难性遗忘|机器学习|模型在新任务上训练后，原本已经掌握的任务表现明显下降。||
+online learning|在线学习|机器学习|数据按顺序到来，模型边接收新样本边更新。|在线式学习|这里的 online 指逐步更新，与是否联网无关。
+active learning|主动学习|机器学习|模型主动挑选最有价值的未标注样本交给人标注，以减少达到目标表现所需的标注量。||
+curriculum learning|课程学习|机器学习|按一定顺序安排训练样本或任务，常见做法是让模型先易后难地学习。||
+domain adaptation|领域自适应|机器学习|当源领域和目标领域的数据分布不同时，调整模型以适应目标领域。|域适应;领域适应|
+latent|潜在的|生成模型|描述不能从观测中直接读出、需要模型推断或构造的内部因素。|latents|latent representation → 潜在表示
+conditioning|条件控制|生成模型|把额外信息作为条件，使模型的输出分布随该信息而变化。|conditioned on;conditional generation;条件生成|conditioned on a prompt → 以提示词为条件
+denoising autoencoder|去噪自编码器|生成模型|把受扰动的数据输入编码器，训练解码器还原干净样本，促使模型学习抗干扰的表示。|DAE;降噪自编码器|
+masked diffusion model|掩码扩散模型|生成模型|在离散数据上逐步遮住部分位置，再训练模型根据可见内容恢复被遮住的单位。|masked diffusion;masked diffusion models;MDM|文本生成时可以在一次前向计算里预测多个空位。
+diffusion language model|扩散语言模型|生成模型|从有噪声或被遮蔽的序列出发，反复利用上下文去噪，逐渐得到完整文本。|diffusion language models;dLLM;dLLMs;扩散式语言模型|一些实现允许后续步骤重新修正已生成的位置。
+remasking|重新掩码|生成模型|在迭代生成中再次遮住部分已预测的位置，让模型利用更新后的上下文重做预测。|re-masking;remask;重新遮蔽|常见策略是优先重新遮住置信度低的位置。
+non-autoregressive decoding|非自回归解码|推理|不要求每个位置都严格等待前一个位置完成，可以同时预测多个位置，之后也可反复修正。|NAR decoding;非自回归生成|
+iterative refinement|迭代改进|生成模型|先得到粗略结果，再用多轮更新逐步修正内容或结构。|迭代细化|例如先生成草稿，再根据整体一致性修改局部表达。
+decoding step|解码步|推理|生成过程中一次更新的单位。自回归解码通常追加一个词元，迭代式解码则可能更新多个位置。|decoding steps;解码步骤|
+causal attention|因果注意力|Transformer|让每个位置只能访问自身和先前位置的信息，防止模型预测时从后文偷看答案。|causal self-attention;因果自注意力|
+attention weight|注意力权重|Transformer|对给定查询而言，各位置的值向量在聚合时所占的系数。|attention weights|权重大不一定意味着该位置对最终答案有同等大的因果影响。
+word embedding|词嵌入|自然语言处理|把词映射到向量空间，用向量之间的关系表达词的相似性或其他特征。|word embeddings;词向量|
+sentence embedding|句向量|自然语言处理|把整句话编码成固定维度的向量，便于计算句子之间的语义相似度。|sentence embeddings;句子嵌入|
+dense passage retrieval|稠密段落检索|检索|分别把问题和段落编码成向量，按向量匹配分数取回候选段落。DPR 也指一种具体的双编码器检索方法。|DPR;密集段落检索|
+contextual bandit|上下文多臂老虎机|强化学习|每轮先观察上下文，再选择一个动作，仅看到该动作的收益。标准设定下无需规划动作对后续状态的影响。|contextual bandits;上下文老虎机|
+policy optimization|策略优化|强化学习|调整策略，使其在与环境交互时获得更高的期望回报。|policy optimisation|
+test-time scaling|测试时扩展|推理|在参数固定的情况下，给每道题增加推理预算，例如生成多条候选并验证，研究表现怎样变化。|inference-time scaling;推理时扩展;测试时计算扩展|
+pass@k|k 次尝试通过率|评估|在每道题生成的 k 个候选中，至少有一个通过测试的概率或其估计值，再对题目取平均。|pass at k|它反映生成正确候选的能力，未必反映模型能否自行挑中正确答案。
+exact match|完全匹配|评估|按预定的大小写、空格等处理规则整理后，预测与参考答案完全相同才计为正确。|EM;exact-match;精确匹配|
+generalization gap|泛化差距|评估|同一模型在训练数据和未见数据上的表现之差。使用误差或准确率会影响差值的符号。|泛化间隙|
+confidence|置信度|评估|模型对某个预测有多大把握的分数。分数是否准确反映实际正确率，需要通过校准评估判断。|confidence score;confidence scores|
+consistency|一致性|评估|多个回答或同一输出的不同部分能否相互吻合。具体检查的对象由任务决定。|consistent|一段叙事前后自洽，也可能与给定材料中的事实不符。
+coherence|连贯性|评估|文本中的句子、事件或论点能否按容易理解的关系衔接起来。|coherent|local coherence → 局部连贯性，global coherence → 整体连贯性
+masked self-attention|掩码自注意力|Transformer|在同一序列内计算注意力，同时用掩码限制哪些位置可以互相读取。|掩蔽自注意力|因果掩码屏蔽未来位置，填充掩码屏蔽补齐长度的占位符。
+expectation maximization|期望最大化|统计|反复交替两步，先在当前参数下估计隐变量的后验分布，再更新参数以增大完整数据对数似然的条件期望。|EM;EM algorithm;expectation-maximization;EM算法|例如估计高斯混合模型时，先算各样本属于各簇的概率，再更新每个簇的参数。
+pass@1|单次尝试通过率|评估|对每道题只抽取一次回答时通过测试的概率，再对问题取平均。|pass at 1|也可对每题独立采样多次，用通过比例估计单次成功率。
+autoregressive decoding|自回归解码|推理|每步根据已有前缀预测下一个词元，将选中的词元接回前缀，再继续预测。|AR decoding|可以用贪心选择，也可以从分布中采样。
+feature vector|特征向量|机器学习|把描述一个样本的多个特征值按固定次序排成的向量。|feature vectors|例如一套房子可表示为 [面积，卧室数，楼龄]。线性代数中的 eigenvector 中文也常译作特征向量。
+average pooling|平均池化|视觉|把一个区域内的特征值取平均，作为该区域的输出。|average-pooling;mean pooling;平均汇聚|文本中也常对有效词元的向量取平均，得到句向量。
+graph convolutional network|图卷积网络|深度学习|让节点聚合邻居和自身的特征，并用共享的变换更新表示。|GCN;GCNs;graph convolutional networks;graph-convolutional neural network;图卷积神经网络|
+hyperparameter optimization|超参数优化|优化|在候选超参数配置之间搜索，用验证表现等标准选择更合适的组合。|HPO;hyperparameter tuning;调参|例如同时搜索学习率、批量大小和权重衰减系数。
+causality|因果关系|统计|关注主动改变一个因素会怎样影响结果。两个量一起变化，也可能源于共同原因。|causal relationship;因果性|相关性本身不足以确定因果方向。
+bootstrap target|自举目标|强化学习|用已有的价值估计构造新的学习目标，让估计值能在完整结果出现前更新。|bootstrapped target;bootstrapping;自举|例如用当前奖励加上折扣后的下一状态估值作为目标。
+logit|对数几率|统计|把 0 和 1 之间的概率 p 映射为 log(p/(1−p))。它是 sigmoid 的反函数。|log odds;log-odds;logit function;对数胜算|深度学习论文中的 logits 更常指送入 softmax 之前的一组分数。
+contrastive language-image pretraining|对比语言图像预训练|视觉|用成对的图片和文字训练两个编码器，让匹配的图文在共享表示空间中更接近。|CLIP;contrastive language-image pre-training;contrastive language–image pre-training;图文对比预训练|可以把类别写成文字描述，再用它们和图像的相似度做零样本分类。
+vision Transformer|视觉 Transformer|视觉|把图像切成小块，将每一块映射为向量，再用 Transformer 处理这串视觉表示。|ViT;vision Transformers;视觉变换器|一张 224×224 的图像按 16×16 无重叠切分，会得到 196 个图像块。
+visual question answering|视觉问答|视觉|给模型一张图和一个问题，要求它结合图中内容回答。|VQA|例如询问画面里有几辆自行车。
+image captioning|图像描述|视觉|根据图像生成自然语言描述，概括画面中的对象、关系和事件。|image caption;image captions;图像字幕生成|
+text-to-image generation|文生图|生成模型|以文字描述作为条件生成符合描述的图像。|text-to-image;T2I;文本生成图像|
+cross-modal alignment|跨模态对齐|深度学习|学习不同模态之间的对应关系，例如把描述同一对象的文字和图像区域联系起来。|cross modal alignment;跨模态表示对齐|
+Transformer block|Transformer 模块|Transformer|在网络中重复堆叠的基本单元，通常包含注意力、前馈网络、归一化和残差连接。|Transformer blocks;Transformer layer;Transformer layers;Transformer 层|
+feed-forward network|前馈子网络|Transformer|在 Transformer 中，对每个位置的表示分别应用同一组非线性变换，通常先扩展维度再投影回去。|feedforward network;position-wise feed-forward network;positionwise feedforward network;FFN;逐位置前馈网络|注意力负责在位置之间交换信息，前馈子网络主要变换单个位置的特征。
+gated linear unit|门控线性单元|深度学习|把两路线性变换的输出逐元素相乘，其中一路先经过门函数，控制另一路的信息通过量。|GLU;gated linear units|SwiGLU 使用 Swish 激活构造门控分支。
+SwiGLU|Swish 门控线性单元|Transformer|让一个线性分支先通过 SiLU 激活，再与另一个线性分支逐元素相乘，常用于语言模型的前馈层。|Swish gated linear unit|
+negative log-likelihood|负对数似然|统计|对模型赋给观测数据的似然取对数后再取负值。最小化它等价于最大化似然。|NLL;negative log likelihood;负对数似然损失|
+binary cross-entropy|二元交叉熵|优化|二分类常用的损失。对每个样本，取模型给真实类别的概率的负对数，再做汇总。|BCE;binary cross entropy;二分类交叉熵|多标签分类时也可以分别对各标签计算二元交叉熵。
+attention score|注意力分数|Transformer|反映查询和键匹配程度的原始分数，通常再经过掩码和 softmax 变成注意力权重。|attention scores;attention logits;注意力得分|
+in-context example|上下文示例|语言模型|放在当前提示里的输入输出样例，供模型参考任务要求或答案格式。|in-context examples;demonstration;demonstrations;示范样例|
+reasoning trace|推理轨迹|语言模型|模型显式生成或系统记录的一系列中间步骤，可供分析、评估或训练使用。|reasoning traces;reasoning path;推理路径|可见步骤可能省略关键因素，不能直接视作模型内部计算的完整记录。
